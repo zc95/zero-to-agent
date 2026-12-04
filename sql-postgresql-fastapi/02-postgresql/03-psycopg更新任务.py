@@ -31,6 +31,5 @@ def complete_task(task_id):
     return task
 
 
-if __name__ == "__main__":
-    # 先更新 10 号任务并提交，再把返回值打印到终端。
-    print(complete_task(10))
+# 先更新 10 号任务并提交，再把返回值打印到终端。
+print(complete_task(10))

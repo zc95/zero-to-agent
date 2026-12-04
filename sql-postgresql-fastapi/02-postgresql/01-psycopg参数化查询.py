@@ -45,8 +45,6 @@ def get_task(task_id):
         return cursor.fetchone()
 
 
-# 直接运行本文件时，__name__ 的值是 "__main__"，会执行下面的演示。
-if __name__ == "__main__":
-    # Python 先执行 get_task(4)，再由 print() 把返回值显示在终端。
-    # 可以换成表里另一个任务编号再运行，也可以用不存在的编号观察 None。
-    print(get_task(4))
+# Python 先执行 get_task(4)，再由 print() 把返回值显示在终端。
+# 可以换成表里另一个任务编号再运行，也可以用不存在的编号观察 None。
+print(get_task(4))

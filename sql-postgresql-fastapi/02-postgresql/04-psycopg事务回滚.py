@@ -40,5 +40,4 @@ def demonstrate_rollback():
     print("回滚后查第一条任务，结果是", row)
 
 
-if __name__ == "__main__":
-    demonstrate_rollback()
+demonstrate_rollback()

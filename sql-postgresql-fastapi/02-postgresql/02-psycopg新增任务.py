@@ -31,7 +31,6 @@ def create_task(title):
     return task
 
 
-if __name__ == "__main__":
-    # create_task(...) 把标题传给上面的函数。print 显示已经提交的新任务。
-    # 预期看到 (数据库生成的编号, '用 Python 新增任务', False)。
-    print(create_task("用 Python 新增任务"))
+# create_task(...) 把标题传给上面的函数。print 显示已经提交的新任务。
+# 预期看到 (数据库生成的编号, '用 Python 新增任务', False)。
+print(create_task("用 Python 新增任务"))

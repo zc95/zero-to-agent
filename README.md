@@ -29,10 +29,9 @@
 - [x] 事务、提交与回滚
 - [x] [索引与执行计划](sql-postgresql-fastapi/01-sql/11-索引与执行计划.sql)，用 `EXPLAIN` 对比建索引前后的查找方式
 - [x] [Psycopg 3 实操](sql-postgresql-fastapi/02-postgresql/)，连接数据库、参数化查询、新增与更新任务、验证事务回滚
-- [ ] SQLAlchemy 2.0 的 ORM 模型、会话与查询
+- [x] [SQLAlchemy 2.0 ORM 查询实操](sql-postgresql-fastapi/02-postgresql/05-sqlalchemy查询任务.py)，用 `Task` 模型和 `session.get()` 按主键查任务
+- [ ] 用 SQLAlchemy ORM 新增和更新任务，练习 `Session` 的事务提交
 - [ ] FastAPI 路由、参数校验、JSON 响应与请求超时
-
-已了解 ORM 的基本概念。下一步用 SQLAlchemy 把 `tasks` 表映射为 `Task` 类，按主键查询 `10` 号任务。
 
 ### 大模型 API 与提示词
 
