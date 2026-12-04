@@ -187,11 +187,18 @@ FastAPI 是用 Python 写 HTTP 接口的框架。前端可以发出请求，让�
 - `response_model` 声明返回结构。`list[TaskResponse]` 表示返回一个任务列表，`TaskResponse` 表示返回一条任务。
 - `status_code` 指定成功状态码，例如 `201` 表示创建成功。`tags`、`summary`、`description` 和 `response_description` 分别定义文档分组、接口标题、详细说明和成功响应说明。
 
+### 读取数据库
+
+- 应用共用一个 `Engine`。每次请求用 `with Session(engine) as session:` 建立自己的会话，查询完成后关闭。
+- `select(Task).order_by(Task.id)` 按任务编号读取记录。`session.scalars(statement).all()` 把查询结果收成 ORM 对象列表。
+- SQLAlchemy 的 `Task` 描述表的映射，Pydantic 的 `TaskResponse` 描述 JSON 响应。`ConfigDict(from_attributes=True)` 允许 `TaskResponse.model_validate(task)` 从 ORM 对象的属性取值。
+
 **官方文档**
 
 - [FastAPI 教程（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/)
 - [第一个接口与交互式文档（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)
 - [请求体（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/body/)
 - [响应模型（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/response-model/)
+- [Pydantic 模型与对象属性读取（官方英文）](https://pydantic.dev/docs/validation/latest/concepts/models/#arbitrary-class-instances)
 - [接口标签、描述与状态码（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/path-operation-configuration/)
 - [SQL 关系型数据库（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/sql-databases/)
