@@ -1,85 +1,110 @@
-"""用 POST 新增任务，并在 GET 中查看新增结果。"""
+"""用 POST /tasks 把新任务保存到 PostgreSQL。"""
 
-# 在仓库根目录运行。若第 01 节的服务仍在运行，先在它的终端按 Control + C。
+# 如果第 01 节还在运行，先在原终端按 Control + C。
+# 在仓库根目录启动。使用本机 agent_learning 数据库里已有的 public.tasks 表。
 # python/.venv/bin/fastapi dev "sql-postgresql-fastapi/03-fastapi/02-新增任务.py"
-# 打开 http://127.0.0.1:8000/docs，展开「任务」分组里的 POST /tasks。
-# 点 Try it out，在请求体里填写 {"title": "练习新增接口"}，然后点 Execute。
-# 预期收到 201 和新任务。再执行 GET /tasks，列表里会多出一条任务。
-# 把请求体换成 {} 或 {"title": "   "}，会看到 422 校验错误。
-# 任务只存在当前进程的内存里，重启服务后会回到两条初始任务。
+# 打开 http://127.0.0.1:8000/docs，执行 POST /tasks。
+# 请求体可填 {"title": "练习保存到数据库"}。预期返回 201 和数据库生成的 id。
+# 执行 GET /tasks，或在 DBeaver 用下面的 SQL 查询。重启服务后，这条任务仍然存在。
+# SELECT id, title, done FROM public.tasks WHERE title = '练习保存到数据库' ORDER BY id;
+# 每次成功提交 POST 都会新增一条记录。
 
 from typing import Annotated
 
 from fastapi import Body, FastAPI, status
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import Text, create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
-# BaseModel 是 Pydantic 的基类。继承它之后，可以用类型标注声明和校验字段。
-# TaskCreate 描述客户端提交的 JSON，可以类比 NestJS 的新增任务 DTO。
+# 沿用 SQLAlchemy 练习的模型基类。本节直接映射已有的任务表。
+class Base(DeclarativeBase):
+    pass
+
+
+class Task(Base):
+    # 表名和模式合起来指向 public.tasks。
+    __tablename__ = "tasks"
+    __table_args__ = {"schema": "public"}
+
+    # Mapped 标注 Python 属性与数据库列的对应关系。id 是主键，title 对应 TEXT。
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(Text)
+    done: Mapped[bool]  # True 表示已完成，False 表示待办。
+
+
+# TaskCreate 描述客户端发来的 JSON。FastAPI 会先校验它，再调用新增函数。
 class TaskCreate(BaseModel):
-    # 先去掉字符串首尾的空白，再做长度校验，所以全是空格的标题也会被拒绝。
+    # 先去掉首尾空白，再检查长度。只有空格的标题也会被拒绝。
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    # str 声明标题是字符串。Field() 设置长度限制、文档说明和示例。
-    # 这里没有给默认值，所以客户端必须提供 title。
+    # title 是必填字符串。Field() 给出长度限制、Swagger 说明和示例。
     title: str = Field(
         min_length=1,
         max_length=120,
         description="任务标题。去掉首尾空白后须为 1 到 120 个字符。",
-        examples=["练习新增接口"],
+        examples=["练习保存到数据库"],
     )
 
 
-# 响应模型描述接口实际返回的字段。id 和 done 由服务端填写。
+# TaskResponse 定义接口向前端返回哪些字段。Field() 的说明和示例会出现在文档中。
 class TaskResponse(BaseModel):
-    id: int = Field(description="任务编号。", examples=[3])
-    title: str = Field(description="任务标题。", examples=["练习新增接口"])
+    # from_attributes=True 让 Pydantic 可以从 task.id、task.title 等对象属性取值。
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int = Field(description="数据库中的任务编号。", examples=[1])
+    title: str = Field(description="任务标题。", examples=["练习建表"])
     done: bool = Field(description="任务是否已完成。", examples=[False])
 
 
-# title 和 description 显示在 Swagger 文档顶部。
-app = FastAPI(title="任务接口练习", description="练习新增任务与查询任务列表。")
-
-# list[TaskResponse] 表示列表里的每一项都是 TaskResponse 对象。
-tasks: list[TaskResponse] = [
-    TaskResponse(id=1, title="练习建表", done=True),
-    TaskResponse(id=2, title="学习 FastAPI", done=False),
-]
+# 应用共用一个 engine，由它管理到 PostgreSQL 的连接。实际查询时才会打开连接。
+engine = create_engine("postgresql+psycopg://localhost:5432/agent_learning")
+app = FastAPI(title="任务接口练习", description="在 PostgreSQL 中新增和查询任务。")
 
 
-# tags 是 Swagger 中的分组名。summary 是展开前显示的接口标题。
-# response_model 描述返回的数据结构，response_description 描述成功响应。
 @app.get(
     "/tasks",
     tags=["任务"],
     summary="查询任务列表",
-    description="返回当前内存中的所有任务，按新增顺序排列。",
+    description="读取练习库中的任务，按编号从小到大返回。",
     response_model=list[TaskResponse],
-    response_description="任务列表。",
+    response_description="任务列表。任务表为空时返回空数组。",
 )
-async def list_tasks() -> list[TaskResponse]:
-    # async def 定义异步函数。本节只访问内存，所以函数体里没有要 await 的操作。
-    return tasks
+def list_tasks() -> list[TaskResponse]:
+    # 这里用普通 def，因为本节的 SQLAlchemy Session 使用同步数据库驱动。
+    # 每次收到 GET 请求都创建一个 Session，查询结束后离开 with 时自动关闭。
+    with Session(engine) as session:
+        # select(Task) 准备查询任务，order_by(Task.id) 对应 SQL 的 ORDER BY id。
+        statement = select(Task).order_by(Task.id)
+        # scalars() 执行查询并取出每行的 Task 对象，all() 把对象收成列表。
+        tasks = session.scalars(statement).all()
+        # 在会话关闭前，把 ORM 对象转成响应模型。FastAPI 会把这些模型转成 JSON。
+        # 方括号里的 for 会处理每条任务，表里没数据时就得到 []。
+        return [TaskResponse.model_validate(task) for task in tasks]
 
 
-# POST 和 GET 可以共用 /tasks，HTTP 方法会区分它们。
-# HTTP_201_CREATED 对应状态码 201，表示已经创建了一条任务。
 @app.post(
     "/tasks",
     tags=["任务"],
     summary="新增任务",
-    description="根据标题创建一条待办任务，由服务端分配编号。",
+    description="将新任务保存到练习库。由 PostgreSQL 生成编号，完成状态初始为待办。",
     status_code=status.HTTP_201_CREATED,
     response_model=TaskResponse,
-    response_description="新创建的任务。",
+    response_description="已保存的任务，含数据库生成的任务编号。",
 )
-async def create_task(
-    # Annotated 给原来的 TaskCreate 类型补充信息。Body() 把说明写进接口文档。
-    # FastAPI 会先按 TaskCreate 校验 JSON，校验成功后才调用这个函数。
+def create_task(
+    # Annotated 给 TaskCreate 附加请求体说明。payload 是校验后的 Pydantic 对象。
     payload: Annotated[TaskCreate, Body(description="新增任务的 JSON 请求体。")],
 ) -> TaskResponse:
-    # payload 是校验后的请求体对象。用 payload.title 读取客户端传入的标题。
-    # 本节只有新增操作，可以用当前条数加 1 生成编号。接数据库后会用数据库生成的编号。
-    task = TaskResponse(id=len(tasks) + 1, title=payload.title, done=False)
-    tasks.append(task)  # append() 把新任务放到列表末尾，下次 GET 就能查到。
-    return task
+    # 这里和 GET 一样，每次请求用自己的 Session，离开 with 时会关闭。
+    with Session(engine) as session:
+        # Task 是对应数据库表的 ORM 对象。id 留给 PostgreSQL 生成。
+        task = Task(title=payload.title, done=False)
+        # add() 先向 Session 登记新任务。commit() 执行待处理的 INSERT，并提交事务。
+        session.add(task)
+        session.commit()
+
+        # refresh() 从数据库重新读取这条任务，让对象带上数据库里的值，包括生成的 id。
+        session.refresh(task)
+        # Pydantic 从 ORM 对象读取 id、title、done，FastAPI 再把响应模型转成 JSON。
+        return TaskResponse.model_validate(task)

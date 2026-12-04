@@ -1,31 +1,66 @@
-"""用 FastAPI 写第一个 GET /tasks 接口，返回两条练习任务。"""
+"""通过 SQLAlchemy 查询 PostgreSQL，并用 GET /tasks 返回任务列表。"""
 
-# 在仓库根目录的终端安装一次。-m pip 用项目虚拟环境的 Python 运行 pip。
-# [standard] 会一起安装 fastapi 命令和它启动开发服务器所需的依赖。
+# 首次使用时在仓库根目录安装依赖。[standard] 包含启动服务所需的 fastapi 命令。
 # python/.venv/bin/python -m pip install 'fastapi[standard]'
-
-# 在仓库根目录启动服务。dev 是开发模式，修改代码后服务会自动重新加载。
+# 在仓库根目录运行。请确认本机 PostgreSQL 已启动，agent_learning 里已有 public.tasks 表。
 # python/.venv/bin/fastapi dev "sql-postgresql-fastapi/03-fastapi/01-任务列表.py"
-# 服务启动后，用浏览器打开 http://127.0.0.1:8000/tasks 查看 JSON。
-# 127.0.0.1 代表本机，8000 是端口，/tasks 是请求路径。
-# 也可以打开 http://127.0.0.1:8000/docs，用 Try it out → Execute 发送请求。
-# 学完后回终端按 Control + C 停止服务器。
+# 打开 http://127.0.0.1:8000/docs，在「任务」分组中执行 GET /tasks。
+# 预期返回 200。记录来自数据库，可以在 DBeaver 里用下面的 SQL 对照。
+# SELECT id, title, done FROM public.tasks ORDER BY id;
 
 from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import Text, create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-# FastAPI() 创建应用对象。app 是注册路由的地方，开发服务器会加载它。
-app = FastAPI()
+
+# 沿用 SQLAlchemy 练习的模型基类。本节直接映射已有的任务表。
+class Base(DeclarativeBase):
+    pass
 
 
-# @app.get(...) 是路由装饰器，把下面的函数登记给指定的 HTTP 请求。
-# get 表示读取数据，/tasks 是请求路径。浏览器访问这个地址时会发出 GET 请求。
-# 如果写过 NestJS，可以把它类比成控制器里的 @Get("tasks")。
-@app.get("/tasks")
-def list_tasks():
-    # return 把数据交回 FastAPI。这里返回一个列表，每个字典代表一条任务。
-    # FastAPI 会把列表和字典转换成 JSON，Python 的 False / True 会变成 false / true。
-    # 预期返回 HTTP 200 和两条任务。这里直接用固定数据，方便先看清路由和响应。
-    return [
-        {"id": 1, "title": "练习建表", "done": True},
-        {"id": 2, "title": "学习 FastAPI", "done": False},
-    ]
+class Task(Base):
+    # 表名和模式合起来指向 public.tasks。
+    __tablename__ = "tasks"
+    __table_args__ = {"schema": "public"}
+
+    # Mapped 标注 Python 属性与数据库列的对应关系。id 是主键，title 对应 TEXT。
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(Text)
+    done: Mapped[bool]  # True 表示已完成，False 表示待办。
+
+
+# TaskResponse 定义接口向前端返回哪些字段。Field() 的说明和示例会出现在文档中。
+class TaskResponse(BaseModel):
+    # from_attributes=True 让 Pydantic 可以从 task.id、task.title 等对象属性取值。
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int = Field(description="数据库中的任务编号。", examples=[1])
+    title: str = Field(description="任务标题。", examples=["练习建表"])
+    done: bool = Field(description="任务是否已完成。", examples=[False])
+
+
+# 应用共用一个 engine，由它管理到 PostgreSQL 的连接。实际查询时才会打开连接。
+engine = create_engine("postgresql+psycopg://localhost:5432/agent_learning")
+app = FastAPI(title="任务接口练习", description="从 PostgreSQL 读取任务列表。")
+
+
+@app.get(
+    "/tasks",
+    tags=["任务"],
+    summary="查询任务列表",
+    description="读取练习库中的任务，按编号从小到大返回。",
+    response_model=list[TaskResponse],
+    response_description="任务列表。任务表为空时返回空数组。",
+)
+def list_tasks() -> list[TaskResponse]:
+    # 这里用普通 def，因为本节的 SQLAlchemy Session 使用同步数据库驱动。
+    # 每次收到 GET 请求都创建一个 Session，查询结束后离开 with 时自动关闭。
+    with Session(engine) as session:
+        # select(Task) 准备查询任务，order_by(Task.id) 对应 SQL 的 ORDER BY id。
+        statement = select(Task).order_by(Task.id)
+        # scalars() 执行查询并取出每行的 Task 对象，all() 把对象收成列表。
+        tasks = session.scalars(statement).all()
+        # 在会话关闭前，把 ORM 对象转成响应模型。FastAPI 会把这些模型转成 JSON。
+        # 方括号里的 for 会处理每条任务，表里没数据时就得到 []。
+        return [TaskResponse.model_validate(task) for task in tasks]

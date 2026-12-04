@@ -173,7 +173,7 @@ tasks = session.scalars(statement).all()
 
 ## FastAPI
 
-FastAPI 是用 Python 写 HTTP 接口的框架。前端可以发出请求，让服务器调用查询函数，再把任务数据作为 JSON 返回。
+FastAPI 是用 Python 写 HTTP 接口的框架。任务接口通过 SQLAlchemy 读写 PostgreSQL，并把查询结果和新增的任务以 JSON 返回。
 
 - **路由**把请求方法和路径对应到 Python 函数。例如 `@app.get("/tasks")` 会把 `GET /tasks` 注册给下面的函数。
 - **路径参数**可以传任务编号，查询参数可以传筛选条件，请求体可以传待新增的任务数据。
@@ -192,6 +192,11 @@ FastAPI 是用 Python 写 HTTP 接口的框架。前端可以发出请求，让�
 - 应用共用一个 `Engine`。每次请求用 `with Session(engine) as session:` 建立自己的会话，查询完成后关闭。
 - `select(Task).order_by(Task.id)` 按任务编号读取记录。`session.scalars(statement).all()` 把查询结果收成 ORM 对象列表。
 - SQLAlchemy 的 `Task` 描述表的映射，Pydantic 的 `TaskResponse` 描述 JSON 响应。`ConfigDict(from_attributes=True)` 允许 `TaskResponse.model_validate(task)` 从 ORM 对象的属性取值。
+
+### 写入数据库
+
+- `POST /tasks` 先按请求模型校验标题，再创建 `Task` 对象。`session.add(task)` 登记新增，`session.commit()` 把写入提交到数据库。
+- `session.refresh(task)` 会主动重读这条记录。接口可以用响应模型返回数据库生成的编号和已保存的字段。
 
 **官方文档**
 

@@ -36,10 +36,9 @@
 - [ ] SQLAlchemy ORM 按完成状态分组，并用左联表统计各分类的任务数
 - [ ] SQLAlchemy ORM 定义任务与分类的模型关系，读取关联对象
 - [ ] SQLAlchemy ORM 管理事务，验证多条写入一起回滚
-- [x] FastAPI 启动本地服务、定义 GET 路由并返回 JSON
-- [x] FastAPI 新增任务，练习 JSON 请求体、字段校验和响应模型
-- [x] FastAPI 用 SQLAlchemy 从 PostgreSQL 读取任务列表
-- [ ] FastAPI 将任务写入 PostgreSQL，练习参数校验、错误响应与请求超时
+- [x] FastAPI 启动本地服务，从 PostgreSQL 查询任务并返回 JSON
+- [ ] FastAPI 校验新增任务的请求体，写入 PostgreSQL 后查询验证
+- [ ] FastAPI 路径参数、查询参数、错误响应与请求超时
 
 ### 大模型 API 与提示词
 
