@@ -1,6 +1,6 @@
 # SQL、PostgreSQL 与 FastAPI 基础知识
 
-- [01-sql/](01-sql/) 存放建库、建表、查询和事务等 SQL 实操，按 `00`～`10` 的顺序练习。
+- [01-sql/](01-sql/) 存放建库、建表、查询、事务和索引等 SQL 实操，按 `00`～`11` 的顺序练习。
 - [02-postgresql/](02-postgresql/) 存放 PostgreSQL 的连接和使用练习，从 Python 通过 Psycopg 查询数据库开始。
 - [03-fastapi/](03-fastapi/) 用于后续的 HTTP 接口练习。
 
@@ -34,6 +34,7 @@ PostgreSQL，简称 Postgres，是一个关系型数据库管理系统。它负�
 | 联表查询 | `ON t.category_id = c.id` 用任务的分类编号匹配分类表的编号。`INNER JOIN` 保留匹配成功的行，`LEFT JOIN` 还保留左表中没有匹配的行。 |
 | 分组统计 | `GROUP BY category_id` 把分类编号相同的任务放进一组。`COUNT(*)` 数每组的行数，`COUNT(列名)` 数该列有值的行。 |
 | 事务 | `BEGIN` 开始一组操作，`COMMIT` 一起保存，`ROLLBACK` 一起撤销。练习里两次 `UPDATE` 都能用一次回滚撤销。 |
+| 索引和查询计划 | `CREATE INDEX` 给指定列建索引，`EXPLAIN` 显示 PostgreSQL 打算怎么查。见 [索引与执行计划练习](01-sql/11-索引与执行计划.sql)。 |
 
 ## 从手写 SQL 到 Python 和 HTTP 接口
 
