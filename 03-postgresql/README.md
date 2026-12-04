@@ -1,0 +1,123 @@
+# PostgreSQL
+
+PostgreSQL 保存数据并执行 SQL。我们的 `agent_learning` 是**数据库**，`public` 是数据库里的**模式**，`tasks` 和 `task_categories` 是模式里的**表**。`public.tasks` 就是用「模式名.表名」指定要操作的表。
+
+## 锁
+
+- PostgreSQL 更新一行时会自动加行锁。如果另一笔事务也修改同一行，通常要等持锁事务结束。
+- 在同一笔事务里需要先读取一行再根据读到的值决定怎么更新，可以用 `SELECT ... FOR UPDATE` 在读取时锁住这行。其他事务的普通 `SELECT` 仍可以读取已提交的版本。
+
+## 索引与执行计划
+
+- `CREATE INDEX` 给某列建索引。数据库可以用它更快定位记录，例如按编号查任务。
+- `EXPLAIN` 显示数据库打算怎么查。`Seq Scan` 表示顺序扫描，`Index Scan` 或 `Bitmap Index Scan` 表示计划里使用了索引。
+- `EXPLAIN ANALYZE` 实际执行语句，并显示实际行数和耗时。单独执行的 `ANALYZE` 则用来收集表的统计信息，帮助数据库估计查询会匹配多少行。
+
+**官方文档**
+
+- [PostgreSQL 18 手册（官方英文）](https://www.postgresql.org/docs/18/index.html)
+- [表锁与行锁（官方英文）](https://www.postgresql.org/docs/18/explicit-locking.html)
+- [执行计划说明（官方英文）](https://www.postgresql.org/docs/18/using-explain.html)
+
+## Psycopg 3
+
+Psycopg 是 Python 连接 PostgreSQL 的驱动。SQL 仍由自己写，Python 通过驱动执行它并读取结果。
+
+- `psycopg.connect(...)` 建立连接。`with psycopg.connect(...) as conn:` 在正常退出时提交尚未结束的事务，异常退出时回滚，随后关闭连接。
+- `conn.execute(query, (10,))` 执行 SQL，并把编号 `10` 绑定到查询里的 `%s`。`(10,)` 是只有一个元素的元组。
+- `cursor.fetchone()` 读取一行，通常得到一个元组。没有下一行可读时返回 `None`。
+
+**官方文档**
+
+- [参数化查询（官方英文）](https://www.psycopg.org/psycopg3/docs/basic/params.html)
+- [事务管理（官方英文）](https://www.psycopg.org/psycopg3/docs/basic/transactions.html)
+
+## SQLAlchemy 2.0
+
+SQLAlchemy 是 Python 数据库工具包。它的 **ORM（对象关系映射）**把表对应到类、行对应到对象、列对应到属性。例如，`Task` 对应 `public.tasks`，查出一条任务后可以用 `task.title` 取标题。
+
+### 模型、连接与会话
+
+- `DeclarativeBase` 用来定义模型共用的基类。我们的 `Base` 继承它，`Task` 再继承 `Base`。
+- `__tablename__` 指定表名，`__table_args__ = {"schema": "public"}` 指定模式。`Mapped[int]` 标注映射属性的类型，`mapped_column(primary_key=True)` 指定主键。
+- `create_engine(...)` 配置数据库连接。连接地址以 `postgresql+psycopg` 开头时，SQLAlchemy 通过 Psycopg 访问 PostgreSQL。
+- `Session(engine)` 创建一次 ORM 操作的会话。`with Session(engine) as session:` 用完会自动关闭会话。`sessionmaker()` 可以生成配置相同的多个独立会话。
+
+### 查询
+
+- `session.get(Task, 10)` 按主键取一条记录，查不到返回 `None`。
+- `select(Task)` 构造查询，`where()` 加条件，`order_by()` 确定结果顺序。
+- `session.refresh(task)` 主动从数据库重新读取对象的属性。
+- `session.scalars(statement).all()` 执行查询并收集任务对象，没有匹配项时得到空列表 `[]`。
+- `session.execute(statement).all()` 保留每行选出的所有项，适合一次取出任务标题和分类名称等多列。
+
+下面这段查询会找出未完成的任务并按编号排序。
+
+```python
+statement = select(Task).where(Task.done.is_(False)).order_by(Task.id)
+tasks = session.scalars(statement).all()
+```
+
+### 新增
+
+- 创建 `Task(...)` 对象，再用 `session.add(task)` 登记准备写入的对象。
+- 提交后可以用 `task.id` 读取数据库生成的编号。
+
+### 更新
+
+- 先用 `session.get(Task, task_id)` 查到已有任务，再给属性赋值，例如 `task.done = True`。
+- 会话会跟踪这个对象的属性变化，提交时把改动写回数据库。
+
+### 删除
+
+- `session.delete(task)` 接收任务对象，并登记待删除的记录。
+- 提交后可以用新会话按原编号查询。查不到时，`session.get()` 返回 `None`。
+
+### 分页
+
+- `order_by(Task.id)` 先确定稳定的排序。`limit(page_size)` 限定每页最多几条，`offset((page_number - 1) * page_size)` 跳过前面各页。
+- 页码从 `1` 开始时，每页 `2` 条的第 `2` 页会跳过前 `2` 条，从第 `3` 条开始取。
+
+### 联表
+
+- `select_from(Task)` 指定从任务表开始。`.join(TaskCategory, Task.category_id == TaskCategory.id)` 按分类编号匹配，只返回匹配成功的任务。
+- `.outerjoin(...)` 生成左联表，保留左表所有行。从任务表出发时，没有分类的任务仍会出现，分类名称读到 Python 是 `None`。
+- `TaskCategory.name.label("category_name")` 给查询结果中的分类名称起别名，对应 SQL 的 `AS category_name`。
+
+### 分组统计
+
+- `.group_by(Task.done)` 按完成状态分组，`func.count()` 对应 `COUNT(*)`，统计每组的行数。
+- 统计各分类的任务数时，从分类表左连接任务表，按分类编号和名称分组。`func.count(Task.id)` 只统计有任务编号的行，没有任务的分类得到 `0`。
+- `.having(...)` 筛选分组统计之后的结果，例如只保留任务数大于 `2` 的分类。
+
+### 模型关系
+
+- `ForeignKey("public.task_categories.id")` 声明任务的分类编号引用分类表的主键。
+- `relationship()` 定义对象之间的关联。`task.category_id` 是分类编号，`task.category` 是关联的分类对象，可以继续用 `task.category.name` 取名称。没有分类时，`task.category` 是 `None`。
+
+### 事务
+
+- `Session` 默认会在数据库操作开始时自动开启事务，可以用 `session.commit()` 手动提交，也可以用 `with session.begin():` 管理提交与回滚。
+- `session.flush()` 把待处理的写入发给数据库，这些写入仍然可以回滚。
+- `session.commit()` 会先发送尚未发出的写入，再提交事务。`session.rollback()` 撤销当前事务尚未提交的写入。
+- `with session.begin():` 管理一组操作。正常退出时自动提交，异常退出时自动回滚。
+- 在事务内执行带 `.with_for_update()` 的 `select()` 会发出 `SELECT ... FOR UPDATE`，由 PostgreSQL 锁住所选的行。
+
+### 表结构与索引
+
+- `Base.metadata.create_all(engine)` 创建模型定义中缺少的表。已有表的结构变更可以用 Alembic 记录并执行，例如给任务表加一列。
+- `mapped_column(index=True)` 声明单列索引。`Index(...)` 可以指定索引名称，也可以同时使用多列。已有表要用迁移或 `CREATE INDEX` 实际建索引。
+- SQLAlchemy 发出查询后，由 PostgreSQL 决定是否使用已有索引。查询计划可以用 `EXPLAIN` 查看。
+
+**官方文档**
+
+- [ORM 快速入门（官方英文）](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
+- [ORM 列表和联表查询（官方英文）](https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html)
+- [SELECT、联表和分组统计（官方英文）](https://docs.sqlalchemy.org/en/20/tutorial/data_select.html)
+- [ORM 模型关系（官方英文）](https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html)
+- [会话与事务提交（官方英文）](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
+- [with_for_update()（官方英文）](https://docs.sqlalchemy.org/en/20/core/selectable.html#sqlalchemy.sql.expression.Select.with_for_update)
+- [ORM 新增、更新和删除数据（官方英文）](https://docs.sqlalchemy.org/en/20/tutorial/orm_data_manipulation.html)
+- [PostgreSQL 与 Psycopg 驱动配置（官方英文）](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#psycopg)
+- [索引定义（官方英文）](https://docs.sqlalchemy.org/en/20/core/constraints.html#indexes)
+- [Alembic 迁移教程（官方英文）](https://alembic.sqlalchemy.org/en/latest/tutorial.html)

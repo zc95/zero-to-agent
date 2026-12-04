@@ -2,10 +2,18 @@
 
 从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain 和 LangGraph。
 
-## 关键文件指引
+## 章节入口
 
-- [Python 练习](python/) — 按 Python 官方教程章节整理的代码示例和测试。
-- [SQL、PostgreSQL 与 FastAPI](sql-postgresql-fastapi/) — SQL、Python 数据库和接口练习。
+- [Codex 笔记](00-codex/codex.md)
+- [Python](01-python/)
+- [SQL](02-sql/)
+- [PostgreSQL](03-postgresql/)
+- [FastAPI](04-fastapi/)
+- [Agent 开发](05-agent/)
+
+## Python 环境
+
+在仓库根目录运行一次 `python3.13 -m venv .venv` 创建共享虚拟环境。各章的 Python 练习使用 `.venv/bin/python`，FastAPI 练习使用 `.venv/bin/fastapi`。各练习开头有对应依赖的安装命令。
 
 ## 学习规划
 
@@ -22,12 +30,15 @@
 - [x] 第 9 章类（基础小节与测试已归档）
 - [x] 第 12 章虚拟环境和包（重点示例与测试已归档）
 
-### SQL、PostgreSQL 与 FastAPI
+### SQL
 
 - [x] PostgreSQL 建库建表、主键与外键、增删改查
 - [x] SQL 筛选、排序分页、`JOIN` 与分组聚合
 - [x] 事务、提交与回滚
 - [x] 索引与执行计划，用 `EXPLAIN` 对比建索引前后的查询方式
+
+### PostgreSQL
+
 - [x] Psycopg 3 连接数据库、参数化查询、新增与更新任务、验证事务回滚
 - [x] SQLAlchemy 2.0 建立 ORM 映射，按主键查询任务
 - [x] SQLAlchemy ORM 增删改查任务
@@ -36,13 +47,18 @@
 - [x] SQLAlchemy ORM 按完成状态分组，并用左联表统计各分类的任务数
 - [x] SQLAlchemy ORM 定义任务与分类的模型关系，读取关联对象
 - [x] SQLAlchemy ORM 管理事务，验证多条写入一起回滚
+
+### FastAPI
+
 - [x] FastAPI 启动本地服务，从 PostgreSQL 查询任务并返回 JSON
-- [ ] FastAPI 校验新增任务的请求体，写入 PostgreSQL 后查询验证
-- [ ] FastAPI 路径参数、查询参数、错误响应与请求超时
+- [x] FastAPI 校验新增任务的请求体，写入 PostgreSQL 后查询验证
+- [x] FastAPI 按编号查询详情、按完成状态筛选列表并处理错误响应
+- [x] FastAPI 更新任务完成状态并查询验证
+- [x] FastAPI 删除任务，验证 `204` 响应和删除后的查询结果
 
 ### 大模型 API 与提示词
 
-- [ ] 写一个读取技术文档并调用模型 API 的 Python 脚本，练习消息格式与多轮对话
+- [ ] 写一个读取技术文档并调用模型 API 的 Python 脚本，练习消息格式、多轮对话与请求超时
 - [ ] Token、上下文窗口、Transformer 与自注意力基础
 - [ ] 提示词（Prompt）设计与样例评测
 - [ ] 为模型调用函数添加参数与返回值类型标注
