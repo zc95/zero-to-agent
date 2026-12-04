@@ -180,8 +180,18 @@ FastAPI 是用 Python 写 HTTP 接口的框架。前端可以发出请求，让�
 - **响应**可以直接返回 Python 列表和字典，FastAPI 会转换为 JSON。
 - `fastapi dev` 启动本地开发服务。打开 `/docs` 可以查看和试跑应用里的接口。
 
+### 请求体与响应模型
+
+- Pydantic 的 `BaseModel` 定义 JSON 结构。用类型标注声明字段类型，用 `Field()` 设置长度限制、字段说明和示例。
+- `Body(description=...)` 描述整个请求体。提交的 JSON 不符合请求模型时，FastAPI 默认返回 `422`。
+- `response_model` 声明返回结构。`list[TaskResponse]` 表示返回一个任务列表，`TaskResponse` 表示返回一条任务。
+- `status_code` 指定成功状态码，例如 `201` 表示创建成功。`tags`、`summary`、`description` 和 `response_description` 分别定义文档分组、接口标题、详细说明和成功响应说明。
+
 **官方文档**
 
 - [FastAPI 教程（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/)
 - [第一个接口与交互式文档（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)
+- [请求体（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/body/)
+- [响应模型（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/response-model/)
+- [接口标签、描述与状态码（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/path-operation-configuration/)
 - [SQL 关系型数据库（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/sql-databases/)

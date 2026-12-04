@@ -37,6 +37,7 @@
 - [ ] SQLAlchemy ORM 定义任务与分类的模型关系，读取关联对象
 - [ ] SQLAlchemy ORM 管理事务，验证多条写入一起回滚
 - [x] FastAPI 启动本地服务、定义 GET 路由并返回 JSON
+- [x] FastAPI 新增任务，练习 JSON 请求体、字段校验和响应模型
 - [ ] FastAPI 接入 PostgreSQL，练习参数校验、错误响应与请求超时
 
 ### 大模型 API 与提示词

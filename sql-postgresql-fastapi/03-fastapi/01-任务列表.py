@@ -5,7 +5,7 @@
 # python/.venv/bin/python -m pip install 'fastapi[standard]'
 
 # 在仓库根目录启动服务。dev 是开发模式，修改代码后服务会自动重新加载。
-# python/.venv/bin/fastapi dev "sql-postgresql-fastapi/03-fastapi/01-fastapi任务列表.py"
+# python/.venv/bin/fastapi dev "sql-postgresql-fastapi/03-fastapi/01-任务列表.py"
 # 服务启动后，用浏览器打开 http://127.0.0.1:8000/tasks 查看 JSON。
 # 127.0.0.1 代表本机，8000 是端口，/tasks 是请求路径。
 # 也可以打开 http://127.0.0.1:8000/docs，用 Try it out → Execute 发送请求。
