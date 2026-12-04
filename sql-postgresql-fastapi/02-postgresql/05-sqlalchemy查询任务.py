@@ -1,5 +1,10 @@
 """用 SQLAlchemy 2.0 的 ORM 按主键查询已有任务。"""
 
+# 为什么学 ORM
+# 上一节用 Psycopg 手写 SELECT，查到的是一行数据。用了 ORM，可以把这一行读成 Task 对象，
+# 用 task.title 取标题，也可以改变对象属性，再让 SQLAlchemy 生成对应的 SQL。
+# 多个接口可以共用这份 Task 映射。下面先用 ORM 完成你熟悉的操作：查 10 号任务。
+
 # 下面的命令都在仓库根目录的终端运行。python/.venv/bin/python 是项目虚拟环境的 Python。
 # -m pip 表示用这个 Python 运行 pip。版本范围锁定在 2.0 系列，已经安装就可以直接运行脚本。
 # python/.venv/bin/python -m pip install 'SQLAlchemy>=2.0,<2.1'
@@ -30,6 +35,7 @@ class Task(Base):
     __tablename__ = "tasks"
     __table_args__ = {"schema": "public"}
 
+    # 这里只映射本节用得到的列。定义模型时，SQLAlchemy 会登记映射，查询时再访问表。
     # 冒号后面是类型标注。Mapped[int] 表示 id 对应一列，Python 读取到的值是整数。
     # 等号右边的 mapped_column(primary_key=True) 告诉 ORM，id 是这张表的主键。
     id: Mapped[int] = mapped_column(primary_key=True)

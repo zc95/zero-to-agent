@@ -27,10 +27,15 @@
 - [x] PostgreSQL 建库建表、主键与外键、增删改查
 - [x] SQL 筛选、排序分页、`JOIN` 与分组聚合
 - [x] 事务、提交与回滚
-- [x] [索引与执行计划](sql-postgresql-fastapi/01-sql/11-索引与执行计划.sql)，用 `EXPLAIN` 对比建索引前后的查找方式
-- [x] [Psycopg 3 实操](sql-postgresql-fastapi/02-postgresql/)，连接数据库、参数化查询、新增与更新任务、验证事务回滚
-- [x] [SQLAlchemy 2.0 ORM 查询实操](sql-postgresql-fastapi/02-postgresql/05-sqlalchemy查询任务.py)，用 `Task` 模型和 `session.get()` 按主键查任务
-- [ ] 用 SQLAlchemy ORM 新增和更新任务，练习 `Session` 的事务提交
+- [x] 索引与执行计划，用 `EXPLAIN` 对比建索引前后的查询方式
+- [x] Psycopg 3 连接数据库、参数化查询、新增与更新任务、验证事务回滚
+- [x] SQLAlchemy 2.0 建立 ORM 映射，按主键查询任务
+- [ ] SQLAlchemy ORM 增删改查任务
+- [ ] SQLAlchemy ORM 筛选待办任务并分页
+- [ ] SQLAlchemy ORM 内联表和左联表，查询任务及分类名称
+- [ ] SQLAlchemy ORM 按完成状态分组，并用左联表统计各分类的任务数
+- [ ] SQLAlchemy ORM 定义任务与分类的模型关系，读取关联对象
+- [ ] SQLAlchemy ORM 管理事务，验证多条写入一起回滚
 - [ ] FastAPI 路由、参数校验、JSON 响应与请求超时
 
 ### 大模型 API 与提示词
@@ -53,7 +58,8 @@
 
 ### 知识库与检索增强生成（RAG）
 
-- [ ] 文档解析、切分、向量嵌入、向量存储与检索
+- [ ] 文档解析、切分与向量嵌入
+- [ ] 从 Pinecone、Milvus、Weaviate 中选一种，练习向量入库与相似度检索
 - [ ] 用固定评测集检查检索召回、引用准确性与证据不足时的表现
 - [ ] 用 FastAPI 提供问答接口，返回答案与来源
 - [ ] 将知识库检索接入 Agent
