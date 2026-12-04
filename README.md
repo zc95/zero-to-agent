@@ -30,12 +30,12 @@
 - [x] 索引与执行计划，用 `EXPLAIN` 对比建索引前后的查询方式
 - [x] Psycopg 3 连接数据库、参数化查询、新增与更新任务、验证事务回滚
 - [x] SQLAlchemy 2.0 建立 ORM 映射，按主键查询任务
-- [ ] SQLAlchemy ORM 增删改查任务
-- [ ] SQLAlchemy ORM 筛选待办任务并分页
-- [ ] SQLAlchemy ORM 内联表和左联表，查询任务及分类名称
-- [ ] SQLAlchemy ORM 按完成状态分组，并用左联表统计各分类的任务数
-- [ ] SQLAlchemy ORM 定义任务与分类的模型关系，读取关联对象
-- [ ] SQLAlchemy ORM 管理事务，验证多条写入一起回滚
+- [x] SQLAlchemy ORM 增删改查任务
+- [x] SQLAlchemy ORM 筛选待办任务并分页
+- [x] SQLAlchemy ORM 内联表和左联表，查询任务及分类名称
+- [x] SQLAlchemy ORM 按完成状态分组，并用左联表统计各分类的任务数
+- [x] SQLAlchemy ORM 定义任务与分类的模型关系，读取关联对象
+- [x] SQLAlchemy ORM 管理事务，验证多条写入一起回滚
 - [x] FastAPI 启动本地服务，从 PostgreSQL 查询任务并返回 JSON
 - [ ] FastAPI 校验新增任务的请求体，写入 PostgreSQL 后查询验证
 - [ ] FastAPI 路径参数、查询参数、错误响应与请求超时
