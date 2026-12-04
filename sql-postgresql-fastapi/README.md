@@ -175,11 +175,13 @@ tasks = session.scalars(statement).all()
 
 FastAPI 是用 Python 写 HTTP 接口的框架。前端可以发出请求，让服务器调用查询函数，再把任务数据作为 JSON 返回。
 
-- **路由**把请求方法和地址对应到 Python 函数，例如 `GET /tasks/10` 对应查询任务详情。
+- **路由**把请求方法和路径对应到 Python 函数。例如 `@app.get("/tasks")` 会把 `GET /tasks` 注册给下面的函数。
 - **路径参数**可以传任务编号，查询参数可以传筛选条件，请求体可以传待新增的任务数据。
-- **响应**定义接口返回的字段，以及查不到数据或参数有问题时的返回方式。
+- **响应**可以直接返回 Python 列表和字典，FastAPI 会转换为 JSON。
+- `fastapi dev` 启动本地开发服务。打开 `/docs` 可以查看和试跑应用里的接口。
 
 **官方文档**
 
 - [FastAPI 教程（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/)
+- [第一个接口与交互式文档（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)
 - [SQL 关系型数据库（官方中文）](https://fastapi.tiangolo.com/zh/tutorial/sql-databases/)
