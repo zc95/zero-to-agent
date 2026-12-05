@@ -1,0 +1,18 @@
+# 模型 API
+
+本章用 Python 调用 DeepSeek 模型，学习请求与响应、消息格式、多轮对话和超时处理，为后续 Agent 开发打基础。
+
+## 基本概念
+
+- **模型 API** 是程序向模型发送请求并获取结果的接口。
+- **SDK** 是封装接口调用的开发工具包。本章使用兼容 DeepSeek API 的 OpenAI Python SDK。
+- **API Key** 是调用服务时用于身份验证的密钥。
+- **提示词（Prompt）** 是发送给模型的任务、问题或背景信息。
+- **消息角色** 用来标明消息用途。`system` 提供行为要求，`user` 提供用户消息，`assistant` 表示模型回复。
+- **响应（Response）** 是 API 返回的结果。`output_text` 提供生成的文本。
+
+## 参考文档
+
+- [DeepSeek 首次调用 API](https://api-docs.deepseek.com/zh-cn/)
+- [DeepSeek Responses API](https://api-docs.deepseek.com/zh-cn/guides/responses_api/)
+- [python-dotenv 文档](https://github.com/theskumar/python-dotenv)

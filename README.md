@@ -9,11 +9,11 @@
 - [SQL](02-sql/)
 - [PostgreSQL](03-postgresql/)
 - [FastAPI](04-fastapi/)
-- [Agent 开发](05-agent/)
+- [模型 API](05-model-api/)
 
 ## Python 环境
 
-在仓库根目录运行一次 `python3.13 -m venv .venv` 创建共享虚拟环境。各章的 Python 练习使用 `.venv/bin/python`，FastAPI 练习使用 `.venv/bin/fastapi`。各练习开头有对应依赖的安装命令。
+在仓库根目录运行一次 `python3.13 -m venv .venv` 创建共享虚拟环境。各章的 Python 练习使用 `.venv/bin/python`，FastAPI 练习使用 `.venv/bin/fastapi`。各章节所需依赖及运行方式见章节 README 或相关练习文件。
 
 ## 学习规划
 
@@ -58,7 +58,10 @@
 
 ### 大模型 API 与提示词
 
-- [ ] 写一个读取技术文档并调用模型 API 的 Python 脚本，练习消息格式、多轮对话与请求超时
+- [x] 发出第一次模型 API 请求并读取文本回复，修改输入并观察结果
+- [x] 使用消息角色与消息列表调用模型
+- [ ] 用消息列表实现多轮对话
+- [ ] 读取技术文档并用消息列表发给模型总结，练习请求超时
 - [ ] Token、上下文窗口、Transformer 与自注意力基础
 - [ ] 提示词（Prompt）设计与样例评测
 - [ ] 为模型调用函数添加参数与返回值类型标注
