@@ -1,40 +1,16 @@
 """向 DeepSeek Responses API 发送一次文本请求，打印模型的回复。"""
 
-# 首次运行时，在仓库根目录安装依赖并复制配置模板。
-# .venv/bin/python -m pip install openai python-dotenv
-# cp -n .env.example .env
-# 在根目录 .env 的 DEEPSEEK_API_KEY= 后填写自己的 DeepSeek API Key 并保存。
-# .env 已被 Git 忽略，同名环境变量优先。调用 DeepSeek API 按用量计费。
-# 在仓库根目录运行本练习。
-# .venv/bin/python '05-model-api/01-第一次调用模型.py'
+# 运行前的依赖和密钥配置见 05-model-api/config/README.md。
+# 在仓库根目录运行：.venv/bin/python '05-model-api/01-第一次调用模型.py'
 
-import os
-from pathlib import Path
-
-from dotenv import load_dotenv
-from openai import OpenAI
-
-# __file__ 是当前脚本的路径，parent.parent 指向仓库根目录。
-# 从根目录 .env 读取配置到环境变量，已有的系统环境变量默认优先。
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
-
-# 环境变量是启动程序时传入的配置。先检查密钥，方便在缺少配置时定位问题。
-# os.getenv() 在变量未设置时默认返回 None。SystemExit 会打印提示并结束脚本。
-if not os.getenv("DEEPSEEK_API_KEY"):
-    raise SystemExit("请先在根目录 .env 中配置 DEEPSEEK_API_KEY，操作见本文件开头。")
-
-# getenv() 的第二个参数是变量未设置时的默认值。
-# 设置 DEEPSEEK_MODEL 可以换成当前 API 项目有权使用的模型。
-model = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+# 从 config/deepseek.py 导入已配置的客户端和模型名。
+from config.deepseek import client, model
 
 # prompt 是发给模型的任务和背景信息。
 prompt = "用一句中文说明 FastAPI 中的 GET /tasks 接口有什么用途。"
 
-# OpenAI SDK 支持兼容的 API。显式传入 DeepSeek 密钥和服务地址。
-# 进入 with 后，as client 给客户端起名。离开 with 时会关闭客户端连接。
-with OpenAI(
-    api_key=os.getenv("DEEPSEEK_API_KEY"), base_url="https://api.deepseek.com"
-) as client:
+# 使用完客户端后，with 会关闭连接。
+with client:
     # 真正的网络请求发生在 create()。model= 和 input= 是关键字参数，
     # 参数名说明每个值的用途，写法类似给 JavaScript 函数传配置对象。
     # 这是同步调用，程序等到 API 返回响应或请求报错后才继续。
