@@ -42,3 +42,8 @@ for name, response in [("提示词一", first_response), ("提示词二", second
 # 示例提示词另外检查格式标签，并由人工判断接口和用途是否正确。
 print("示例回答包含接口：", "接口" in example_response.output_text)
 print("示例回答包含用途：", "用途" in example_response.output_text)
+
+# 本次观察：简单提问得到较长回答，补充接口背景和一句话要求后回答更简洁。
+# 提供示例后，模型按「接口」「用途」两行介绍了 DELETE /tasks/{id}。
+# 关键词检查只能判断文字是否出现，还要人工确认内容和格式是否正确。
+# 模型回答可能变化，需要用固定问题多次比较，才能更可靠地评估提示词。
