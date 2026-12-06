@@ -3,6 +3,7 @@
 # 运行前的依赖和密钥配置见 05-model-api/config/README.md。
 # 在仓库根目录运行：.venv/bin/python '05-model-api/04-总结本地文档.py'
 
+# Path 是 Python 标准库中处理文件路径的工具。
 from pathlib import Path
 
 from config.deepseek import client, model

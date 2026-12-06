@@ -5,6 +5,7 @@
 # 在仓库根目录运行：.venv/bin/python '06-tool-calling/02-校验任务数据.py'
 # 本例使用预先准备的示例，不会调用模型 API。
 
+# BaseModel 定义需要验证的数据结构；ValidationError 用于捕获验证错误。
 from pydantic import BaseModel, ValidationError
 
 
@@ -20,6 +21,7 @@ examples = [
     '{"title": "学习 Python", "done": "未完成"}',
 ]
 
+# 依次取出每条示例；try 中的验证报错时，由下方 except 处理。
 for text in examples:
     try:
         # model_validate_json() 先解析 JSON，再按 Task 的字段和类型验证。
@@ -28,6 +30,7 @@ for text in examples:
         print("验证成功：", task)
         print("任务标题：", task.title)
         print("完成状态：", task.done)
+    # as error 把捕获到的错误保存到变量 error，方便打印具体原因。
     except ValidationError as error:
         # JSON 格式不对、字段缺失或类型不符合时，显示验证错误。
         print("验证失败：", error)

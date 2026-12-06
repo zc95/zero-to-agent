@@ -3,6 +3,7 @@
 # 运行前的依赖和密钥配置见 05-model-api/config/README.md。
 # 在仓库根目录运行：.venv/bin/python '05-model-api/05-请求超时.py'
 
+# APITimeoutError 是 SDK 定义的超时错误类型，用于捕获超时。
 from openai import APITimeoutError
 
 from config.deepseek import client, model

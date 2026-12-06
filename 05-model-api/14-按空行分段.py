@@ -3,6 +3,7 @@
 # 在仓库根目录运行：.venv/bin/python '05-model-api/14-按空行分段.py'
 # 本例只读取本地文件，不会调用模型 API。
 
+# Path 是 Python 标准库中处理文件路径的工具。
 from pathlib import Path
 
 # 沿用第十三节的 FastAPI 文档。

@@ -3,6 +3,7 @@
 # 在仓库根目录运行：.venv/bin/python '06-tool-calling/01-读取JSON结果.py'
 # 本例使用预先准备的示例文字，不会调用模型 API。
 
+# json 是 Python 标准库，提供 JSON 字符串和 Python 数据之间的转换。
 import json
 
 # 模拟模型返回的 JSON 文字：任务标题和是否完成。

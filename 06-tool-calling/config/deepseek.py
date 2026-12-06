@@ -1,8 +1,10 @@
 """结构化输出与工具调用练习使用的客户端和模型配置。"""
 
+# os 用来读取环境变量，Path 用来处理文件路径，二者都是 Python 标准库。
 import os
 from pathlib import Path
 
+# load_dotenv 读取 .env 文件，OpenAI 是发送 API 请求的客户端类。
 from dotenv import load_dotenv
 from openai import OpenAI
 

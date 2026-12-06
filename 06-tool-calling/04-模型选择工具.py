@@ -4,6 +4,7 @@
 # 在仓库根目录运行：.venv/bin/python '06-tool-calling/04-模型选择工具.py'
 # 本例发送一次模型请求，按实际用量计费。
 
+# 从本章配置导入客户端和模型名，供下面发送请求。
 from config.deepseek import client, model
 
 # tools 告诉模型有哪些工具可以选择，以及每个工具需要哪些参数。
@@ -45,6 +46,7 @@ with client:
 
 # output 可能包含不同类型的内容。只读取 function_call 类型的工具调用。
 found_tool_call = False
+# for 依次检查每个输出项；item 是当前取出的那一项。
 for item in response.output:
     if item.type == "function_call":
         found_tool_call = True

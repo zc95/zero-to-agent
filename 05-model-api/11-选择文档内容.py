@@ -4,6 +4,7 @@
 # 在仓库根目录运行：.venv/bin/python '05-model-api/11-选择文档内容.py'
 # 有匹配段落时会发送一次模型请求，按实际用量计费。
 
+# Path 是 Python 标准库中处理文件路径的工具。
 from pathlib import Path
 
 from config.deepseek import client, model
