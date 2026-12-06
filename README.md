@@ -77,7 +77,7 @@
 
 - [x] 解析 JSON 结果，了解格式错误时的异常
 - [x] 使用 Pydantic 验证 JSON 中的任务字段和类型
-- [ ] 用 JSON Schema 定义结构化输出，用 Pydantic 校验模型结果
+- [x] 用 JSON Schema 定义结构化输出，用 Pydantic 校验模型结果
 - [ ] 工具调用（Function Calling）：定义工具、校验参数、执行调用与回传结果
 - [ ] 练习工具异常、超时和可执行操作的权限控制
 
