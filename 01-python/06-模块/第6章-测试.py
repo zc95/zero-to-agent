@@ -1,8 +1,11 @@
 # 第 6 章测试｜模块与包
 # https://docs.python.org/zh-cn/3.13/tutorial/modules.html
 
+# fibo（别名 series）：导入练习中定义的斐波那契模块。
 import fibo as series
+# fib2：导入返回斐波那契数列的练习函数。
 from fibo import fib2
+# fib_sum：导入计算斐波那契数列之和的练习函数。
 from number_tools import fib_sum
 
 

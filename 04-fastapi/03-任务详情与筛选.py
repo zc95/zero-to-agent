@@ -9,11 +9,16 @@
 # 再试一个不存在的正整数编号，预期返回 404。把编号填成 0，则会收到 422。
 # POST /tasks 和上一节一样。也可以先新增任务，再拿返回的编号查详情。
 
+# Annotated：在类型标注中附加参数校验或说明信息。
 from typing import Annotated
 
+# Body：声明和说明 HTTP 请求体参数；FastAPI：创建 Web 应用并注册接口；HTTPException：返回指定状态码和错误信息；Path：声明并校验接口路径参数；Query：声明并校验 URL 查询参数；status：提供 HTTP 状态码常量。
 from fastapi import Body, FastAPI, HTTPException, Path, Query, status
+# BaseModel：定义并校验数据结构；ConfigDict：配置 Pydantic 模型行为；Field：设置字段的校验规则、说明和示例。
 from pydantic import BaseModel, ConfigDict, Field
+# Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎；select：构造数据库查询语句。
 from sqlalchemy import Text, create_engine, select
+# DeclarativeBase：为 SQLAlchemy 的 ORM 模型提供基类；Mapped：标注 ORM 属性对应的数据类型；Session：管理数据库查询、写入和事务；mapped_column：配置 ORM 属性对应的数据库列。
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -23,14 +28,17 @@ class Base(DeclarativeBase):
 
 
 class Task(Base):
-    # 表名和模式合起来指向 public.tasks。
+    # 指定表名为 tasks。
     __tablename__ = "tasks"
+    # 指定表所在的模式为 public，合起来对应 public.tasks。
     __table_args__ = {"schema": "public"}
 
-    # Mapped 标注 Python 属性与数据库列的对应关系。id 是主键，title 对应 TEXT。
+    # Mapped 标注属性对应的类型；primary_key=True 指定 id 为主键。
     id: Mapped[int] = mapped_column(primary_key=True)
+    # title 是字符串，对应数据库的 TEXT 列。
     title: Mapped[str] = mapped_column(Text)
-    done: Mapped[bool]  # True 表示已完成，False 表示待办。
+    # True 表示已完成，False 表示待办。
+    done: Mapped[bool]
 
 
 # TaskCreate 描述客户端发来的 JSON。FastAPI 会先校验它，再调用新增函数。

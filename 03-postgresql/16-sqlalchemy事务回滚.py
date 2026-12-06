@@ -3,7 +3,9 @@
 # 在仓库根目录的终端运行。两条演示记录都会回滚。
 # .venv/bin/python "03-postgresql/16-sqlalchemy事务回滚.py"
 
+# Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎。
 from sqlalchemy import Text, create_engine
+# DeclarativeBase：为 SQLAlchemy 的 ORM 模型提供基类；Mapped：标注 ORM 属性对应的数据类型；Session：管理数据库查询、写入和事务；mapped_column：配置 ORM 属性对应的数据库列。
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 

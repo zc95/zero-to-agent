@@ -4,7 +4,9 @@
 # .venv/bin/python "03-postgresql/07-sqlalchemy新增任务.py"
 # 每运行一次都会插入一行。先运行一次，再到 DBeaver 刷新 public.tasks。
 
+# Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎。
 from sqlalchemy import Text, create_engine
+# DeclarativeBase：为 SQLAlchemy 的 ORM 模型提供基类；Mapped：标注 ORM 属性对应的数据类型；Session：管理数据库查询、写入和事务；mapped_column：配置 ORM 属性对应的数据库列。
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -14,13 +16,16 @@ class Base(DeclarativeBase):
 
 
 class Task(Base):
-    # __tablename__ 指定表名，schema 指定模式。这里对应已经建好的 public.tasks。
+    # __tablename__ 指定表名。
     __tablename__ = "tasks"
+    # schema 指定模式；表名和模式合起来对应 public.tasks。
     __table_args__ = {"schema": "public"}
 
-    # Mapped[...] 描述 Python 属性的类型。mapped_column() 可以补充主键、数据库类型等设置。
+    # Mapped 描述属性类型；primary_key=True 指定 id 为主键。
     id: Mapped[int] = mapped_column(primary_key=True)
+    # title 是字符串，对应数据库的 TEXT 列。
     title: Mapped[str] = mapped_column(Text)
+    # done 是布尔值，表示任务是否完成。
     done: Mapped[bool]
 
 

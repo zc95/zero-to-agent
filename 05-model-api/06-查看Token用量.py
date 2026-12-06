@@ -3,6 +3,7 @@
 # 运行前的依赖和密钥配置见 05-model-api/config/README.md。
 # 在仓库根目录运行：.venv/bin/python '05-model-api/06-查看Token用量.py'
 
+# client：已配置的模型 API 客户端，用于发送请求；model：当前练习使用的模型名称。
 from config.deepseek import client, model
 
 # prompt 是本次发送给模型的输入文字。

@@ -4,6 +4,7 @@
 # 在仓库根目录运行：.venv/bin/python '05-model-api/08-提示词对比.py'
 # 两个版本各处理两个样例，再运行一次示例提示词，共发送五次请求，按实际用量计费。
 
+# client：已配置的模型 API 客户端，用于发送请求；model：当前练习使用的模型名称。
 from config.deepseek import client, model
 
 # 每个样例保存相同结构的事实和需要检查的关键词。

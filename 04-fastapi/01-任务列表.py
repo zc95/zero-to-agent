@@ -8,9 +8,13 @@
 # 预期返回 200。记录来自数据库，可以在 DBeaver 里用下面的 SQL 对照。
 # SELECT id, title, done FROM public.tasks ORDER BY id;
 
+# FastAPI：创建 Web 应用并注册接口。
 from fastapi import FastAPI
+# BaseModel：定义并校验数据结构；ConfigDict：配置 Pydantic 模型行为；Field：设置字段的校验规则、说明和示例。
 from pydantic import BaseModel, ConfigDict, Field
+# Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎；select：构造数据库查询语句。
 from sqlalchemy import Text, create_engine, select
+# DeclarativeBase：为 SQLAlchemy 的 ORM 模型提供基类；Mapped：标注 ORM 属性对应的数据类型；Session：管理数据库查询、写入和事务；mapped_column：配置 ORM 属性对应的数据库列。
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -20,14 +24,17 @@ class Base(DeclarativeBase):
 
 
 class Task(Base):
-    # 表名和模式合起来指向 public.tasks。
+    # 指定表名为 tasks。
     __tablename__ = "tasks"
+    # 指定表所在的模式为 public，合起来对应 public.tasks。
     __table_args__ = {"schema": "public"}
 
-    # Mapped 标注 Python 属性与数据库列的对应关系。id 是主键，title 对应 TEXT。
+    # Mapped 标注属性对应的类型；primary_key=True 指定 id 为主键。
     id: Mapped[int] = mapped_column(primary_key=True)
+    # title 是字符串，对应数据库的 TEXT 列。
     title: Mapped[str] = mapped_column(Text)
-    done: Mapped[bool]  # True 表示已完成，False 表示待办。
+    # True 表示已完成，False 表示待办。
+    done: Mapped[bool]
 
 
 # TaskResponse 定义接口向前端返回哪些字段。Field() 的说明和示例会出现在文档中。

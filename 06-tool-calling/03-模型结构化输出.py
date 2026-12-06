@@ -4,10 +4,11 @@
 # 在仓库根目录运行：.venv/bin/python '06-tool-calling/03-模型结构化输出.py'
 # 本例发送一次模型请求，按实际用量计费。
 
-# BaseModel 定义数据结构，ConfigDict 设置验证规则，ValidationError 用于捕获验证错误。
+# BaseModel：定义并校验数据结构；ConfigDict：配置 Pydantic 模型行为；ValidationError：表示数据验证失败的错误。
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 # 从当前章节的配置目录导入模型客户端和模型名。
+# client：已配置的模型 API 客户端，用于发送请求；model：当前练习使用的模型名称。
 from config.deepseek import client, model
 
 
@@ -16,8 +17,10 @@ class Task(BaseModel):
     # 禁止出现模型未定义的额外字段。
     model_config = ConfigDict(extra="forbid")
 
-    title: str  # 标题必须是字符串。
-    done: bool  # 完成状态必须是布尔值。
+    # 标题必须是字符串。
+    title: str
+    # 完成状态必须是布尔值。
+    done: bool
 
 
 # model_json_schema() 把字段规则转换成 JSON Schema，供 API 使用。

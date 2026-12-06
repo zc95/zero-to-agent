@@ -1,12 +1,16 @@
 # 6.1 模块详解｜官方教程要点
 # https://docs.python.org/zh-cn/3.13/tutorial/modules.html#more-on-modules
 
+# sys：访问 Python 解释器相关的参数和功能。
 import sys
 
 
 # 6.1 导入模块、导入成员和别名。每个模块有自己的命名空间。
+# fibo：导入练习中定义的斐波那契模块。
 import fibo
+# fibo（别名 fibonacci）：导入练习中定义的斐波那契模块。
 import fibo as fibonacci
+# fib2（别名 fibonacci_list）：导入返回斐波那契数列的练习函数。
 from fibo import fib2 as fibonacci_list
 
 print(fibo.fib2(10), fibonacci is fibo, fibonacci_list is fibo.fib2)

@@ -1,6 +1,7 @@
 # 4.9.4 任意实参列表｜官方示例
 # https://docs.python.org/zh-cn/3.13/tutorial/controlflow.html#arbitrary-argument-lists
 
+# StringIO：在内存中像读写文件一样读写文本。
 from io import StringIO
 
 

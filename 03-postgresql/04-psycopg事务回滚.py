@@ -3,6 +3,7 @@
 # 在仓库根目录的终端运行，练习库里需要已有 public.tasks 表。
 # .venv/bin/python "03-postgresql/04-psycopg事务回滚.py"
 
+# psycopg：连接 PostgreSQL 并执行数据库操作的驱动。
 import psycopg
 
 

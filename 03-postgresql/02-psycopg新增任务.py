@@ -4,6 +4,7 @@
 # .venv/bin/python "03-postgresql/02-psycopg新增任务.py"
 # 每运行一次都会新增一行。第一次练习先运行一次，再去 DBeaver 查看结果。
 
+# psycopg：连接 PostgreSQL 并执行数据库操作的驱动。
 import psycopg
 
 

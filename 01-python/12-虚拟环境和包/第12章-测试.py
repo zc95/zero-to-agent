@@ -1,7 +1,9 @@
 # 第 12 章测试｜虚拟环境和包
 # https://docs.python.org/zh-cn/3.13/tutorial/venv.html
 
+# subprocess：启动并管理外部进程。
 import subprocess
+# sys：访问 Python 解释器相关的参数和功能。
 import sys
 
 

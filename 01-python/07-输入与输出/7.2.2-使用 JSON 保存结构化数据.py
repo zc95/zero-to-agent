@@ -1,8 +1,11 @@
 # 7.2.2 使用 JSON 保存结构化数据｜官方教程要点
 # https://docs.python.org/zh-cn/3.13/tutorial/inputoutput.html#saving-structured-data-with-json
 
+# json：Python 标准库，用于 JSON 与 Python 数据之间的转换。
 import json
+# Path：处理文件路径。
 from pathlib import Path
+# TemporaryDirectory：创建自动清理的临时目录。
 from tempfile import TemporaryDirectory
 
 # 知识点：dump/load 写入和读取文件对象，dumps/loads 在 Python 对象与字符串间转换。

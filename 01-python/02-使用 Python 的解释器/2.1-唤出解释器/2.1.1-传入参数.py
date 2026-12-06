@@ -4,6 +4,7 @@
 # python "02-使用 Python 的解释器/2.1-唤出解释器/2.1.1-传入参数.py" "hello world"
 # 去掉 hello world 外层的引号，再观察参数数量。
 
+# sys：访问 Python 解释器相关的参数和功能。
 import sys
 
 print(sys.argv)

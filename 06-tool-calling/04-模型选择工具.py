@@ -5,6 +5,7 @@
 # 本例发送一次模型请求，按实际用量计费。
 
 # 从本章配置导入客户端和模型名，供下面发送请求。
+# client：已配置的模型 API 客户端，用于发送请求；model：当前练习使用的模型名称。
 from config.deepseek import client, model
 
 # tools 告诉模型有哪些工具可以选择，以及每个工具需要哪些参数。

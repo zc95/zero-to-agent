@@ -1,6 +1,7 @@
 # 7.1.1 格式化字符串字面值｜官方教程要点
 # https://docs.python.org/zh-cn/3.13/tutorial/inputoutput.html#formatted-string-literals
 
+# pi：圆周率常量。
 from math import pi
 
 # 知识点：f-string 用花括号插入表达式的值，冒号后可指定格式。

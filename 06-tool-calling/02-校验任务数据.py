@@ -5,14 +5,16 @@
 # 在仓库根目录运行：.venv/bin/python '06-tool-calling/02-校验任务数据.py'
 # 本例使用预先准备的示例，不会调用模型 API。
 
-# BaseModel 定义需要验证的数据结构；ValidationError 用于捕获验证错误。
+# BaseModel：定义并校验数据结构；ValidationError：表示数据验证失败的错误。
 from pydantic import BaseModel, ValidationError
 
 
 # 继承 BaseModel，定义任务应该包含的字段和字段类型。
 class Task(BaseModel):
-    title: str  # 任务标题应为字符串。
-    done: bool  # 完成状态应为布尔值。
+    # 任务标题应为字符串。
+    title: str
+    # 完成状态应为布尔值。
+    done: bool
 
 
 # 两条都是格式正确的 JSON，但第二条把 done 写成了字符串。

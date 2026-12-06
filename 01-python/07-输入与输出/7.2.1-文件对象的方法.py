@@ -1,7 +1,9 @@
 # 7.2.1 文件对象的方法｜官方教程要点
 # https://docs.python.org/zh-cn/3.13/tutorial/inputoutput.html#methods-of-file-objects
 
+# Path：处理文件路径。
 from pathlib import Path
+# TemporaryDirectory：创建自动清理的临时目录。
 from tempfile import TemporaryDirectory
 
 # 知识点：w 写入并覆盖，a 追加，r 读取。with 退出时关闭文件。

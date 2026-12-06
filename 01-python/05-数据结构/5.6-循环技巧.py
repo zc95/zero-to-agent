@@ -2,6 +2,7 @@
 # https://docs.python.org/zh-cn/3.13/tutorial/datastructures.html#looping-techniques
 
 # 知识点：循环技巧：items()、enumerate()、zip() 和按序遍历。
+# isnan：判断数值是否为 NaN。
 from math import isnan
 
 knights = {"gallahad": "the pure", "robin": "the brave"}

@@ -1,11 +1,13 @@
 """模型 API 练习共用的客户端和模型配置。"""
 
-# os 用来读取环境变量，Path 用来处理文件路径，二者都是 Python 标准库。
+# os：Python 标准库，提供读取环境变量等功能。
 import os
+# Path：处理文件路径。
 from pathlib import Path
 
-# load_dotenv 读取 .env 文件，OpenAI 是发送 API 请求的客户端类。
+# load_dotenv：把 .env 文件中的配置加载到环境变量。
 from dotenv import load_dotenv
+# OpenAI：用于创建兼容接口的 API 客户端。
 from openai import OpenAI
 
 # __file__ 是当前文件的路径，parents[2] 指向仓库根目录。

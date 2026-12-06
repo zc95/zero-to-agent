@@ -1,6 +1,7 @@
 # 12.2 创建虚拟环境｜官方教程要点
 # https://docs.python.org/zh-cn/3.13/tutorial/venv.html#creating-virtual-environments
 
+# sys：访问 Python 解释器相关的参数和功能。
 import sys
 
 # 知识点：虚拟环境有独立解释器入口和第三方包安装位置。

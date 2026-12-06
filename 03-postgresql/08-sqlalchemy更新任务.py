@@ -3,7 +3,9 @@
 # 在仓库根目录的终端运行。示例更新之前用 Psycopg 新增的 9 号任务。
 # .venv/bin/python "03-postgresql/08-sqlalchemy更新任务.py"
 
+# Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎。
 from sqlalchemy import Text, create_engine
+# DeclarativeBase：为 SQLAlchemy 的 ORM 模型提供基类；Mapped：标注 ORM 属性对应的数据类型；Session：管理数据库查询、写入和事务；mapped_column：配置 ORM 属性对应的数据库列。
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -13,12 +15,16 @@ class Base(DeclarativeBase):
 
 
 class Task(Base):
-    # Task 对应已有的 public.tasks。id 是主键，title 是文本，done 是完成状态。
+    # 表名为 tasks。
     __tablename__ = "tasks"
+    # 模式为 public，表名和模式合起来对应已有的 public.tasks。
     __table_args__ = {"schema": "public"}
 
+    # id 是主键。
     id: Mapped[int] = mapped_column(primary_key=True)
+    # title 是文本。
     title: Mapped[str] = mapped_column(Text)
+    # done 是布尔值，表示任务是否完成。
     done: Mapped[bool]
 
 

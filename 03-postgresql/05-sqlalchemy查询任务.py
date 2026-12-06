@@ -11,13 +11,11 @@
 # .venv/bin/python "03-postgresql/05-sqlalchemy查询任务.py"
 
 # from ... import ... 从指定模块导入后面列出的名字。
-# Text 代表数据库的 TEXT 类型。create_engine() 用来创建管理数据库连接的引擎。
+# Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎。
 from sqlalchemy import Text, create_engine
 
 # sqlalchemy.orm 是 SQLAlchemy 专门放 ORM 功能的子模块。
-# DeclarativeBase 是库提供的基类，用于定义我们自己的 ORM 模型基类。
-# Mapped[...] 标注会映射为数据库列的属性。mapped_column() 可以补充列类型、主键等设置。
-# Session 表示一次数据库操作的会话，通过它查询记录或保存改动。
+# DeclarativeBase：为 SQLAlchemy 的 ORM 模型提供基类；Mapped：标注 ORM 属性对应的数据类型；Session：管理数据库查询、写入和事务；mapped_column：配置 ORM 属性对应的数据库列。
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 
@@ -31,8 +29,8 @@ class Base(DeclarativeBase):
 # Task 代表任务。它继承 Base，所以 SQLAlchemy 可以根据类里的设置将它映射到表。
 class Task(Base):
     # __tablename__ 是 SQLAlchemy 约定的表名属性。
-    # __table_args__ 是表的附加设置。这里用字典指定 schema，两行合起来指向已有的 public.tasks。
     __tablename__ = "tasks"
+    # __table_args__ 指定 schema；表名和模式合起来指向 public.tasks。
     __table_args__ = {"schema": "public"}
 
     # 这里只映射本节用得到的列。定义模型时，SQLAlchemy 会登记映射，查询时再访问表。

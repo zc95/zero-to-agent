@@ -9,13 +9,13 @@
 # 2. 模型提出工具名和参数；程序验证参数，执行对应的 Python 函数。
 # 3. 程序把工具结果和前面的对话一起发给模型，由模型给出最终回答。
 
-# json 是 Python 标准库，提供 JSON 字符串和 Python 数据之间的转换。
+# json：Python 标准库，用于 JSON 与 Python 数据之间的转换。
 import json
 
-# BaseModel 定义数据结构，ConfigDict 设置验证规则，ValidationError 用于捕获验证错误。
+# BaseModel：定义并校验数据结构；ConfigDict：配置 Pydantic 模型行为；ValidationError：表示数据验证失败的错误。
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-# 从本章配置导入客户端 client 和模型名 model，供下面发送请求。
+# client：已配置的模型 API 客户端，用于发送请求；model：当前练习使用的模型名称。
 from config.deepseek import client, model
 
 # 本地模拟数据：键 7 是任务编号，值是包含标题和完成状态的字典。

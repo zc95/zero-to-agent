@@ -5,7 +5,9 @@
 # 普通包有 __init__.py。命名空间包也可以没有它，并可分布在多个目录。
 # 绝对导入从包名开始。包内的 . 表示当前包，.. 表示上一级包。
 # __all__ 可控制 from package import * 的公开名称，平时优先显式导入。
+# fib_sum：导入计算斐波那契数列之和的练习函数。
 from number_tools import fib_sum
+# series：导入练习中的斐波那契数列模块。
 from number_tools import series
 
 print(fib_sum(10), series.fib2(10))

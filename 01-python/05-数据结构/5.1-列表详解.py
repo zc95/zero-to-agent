@@ -3,7 +3,9 @@
 # 按官方顺序整理。交互解释器会直接显示的值，在脚本里用 print() 显示。
 # 各组示例下方附有题目、标准答案和解析。
 
+# deque：提供支持两端高效添加和删除元素的双端队列。
 from collections import deque
+# pi：圆周率常量。
 from math import pi
 
 

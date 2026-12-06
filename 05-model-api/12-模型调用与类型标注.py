@@ -4,6 +4,7 @@
 # 在仓库根目录运行：.venv/bin/python '05-model-api/12-模型调用与类型标注.py'
 # 本例发送两次模型请求，按实际用量计费。
 
+# client：已配置的模型 API 客户端，用于发送请求；model：当前练习使用的模型名称。
 from config.deepseek import client, model
 
 

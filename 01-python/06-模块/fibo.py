@@ -17,6 +17,7 @@ def fib2(limit):
 
 
 if __name__ == "__main__":
+    # sys：访问 Python 解释器相关的参数和功能。
     import sys
 
     fib(int(sys.argv[1]))

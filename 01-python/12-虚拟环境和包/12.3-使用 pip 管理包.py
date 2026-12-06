@@ -1,7 +1,9 @@
 # 12.3 使用 pip 管理包｜官方教程要点
 # https://docs.python.org/zh-cn/3.13/tutorial/venv.html#managing-packages-with-pip
 
+# subprocess：启动并管理外部进程。
 import subprocess
+# sys：访问 Python 解释器相关的参数和功能。
 import sys
 
 # 知识点：python -m pip 使用当前解释器对应的 pip。

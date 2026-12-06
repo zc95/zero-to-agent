@@ -1,7 +1,9 @@
 # 第 7 章测试｜输入与输出
 # https://docs.python.org/zh-cn/3.13/tutorial/inputoutput.html
 
+# json：Python 标准库，用于 JSON 与 Python 数据之间的转换。
 import json
+# StringIO：在内存中像读写文件一样读写文本。
 from io import StringIO
 
 

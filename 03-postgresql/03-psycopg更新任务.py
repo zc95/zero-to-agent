@@ -3,6 +3,7 @@
 # 在仓库根目录的终端运行。示例更新上一节新增的 10 号任务。
 # .venv/bin/python "03-postgresql/03-psycopg更新任务.py"
 
+# psycopg：连接 PostgreSQL 并执行数据库操作的驱动。
 import psycopg
 
 
