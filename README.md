@@ -10,6 +10,7 @@
 - [PostgreSQL](03-postgresql/)
 - [FastAPI](04-fastapi/)
 - [模型 API](05-model-api/)
+- [结构化输出与工具调用](06-tool-calling/)
 
 ## Python 环境
 
@@ -74,6 +75,7 @@
 
 ### 工具调用与结构化输出
 
+- [x] 解析 JSON 结果，了解格式错误时的异常
 - [ ] 用 JSON Schema 定义结构化输出，用 Pydantic 校验结果
 - [ ] 工具调用（Function Calling）：定义工具、校验参数、执行调用与回传结果
 - [ ] 练习工具异常、超时和可执行操作的权限控制
