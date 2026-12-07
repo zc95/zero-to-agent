@@ -1,6 +1,6 @@
 # 结构化输出与工具调用
 
-本章学习让模型按约定结构返回数据，使用 JSON Schema 和 Pydantic 校验结果；接着学习 Function Calling，让程序执行模型请求的工具，并处理参数和执行错误。
+本章学习让模型按约定结构返回数据，使用 JSON Schema 和 Pydantic 校验结果；接着学习 Function Calling，让程序执行模型请求的工具，并处理参数、执行错误、用户确认和工具超时。
 
 运行前的配置步骤见 [模型配置](config/)。
 
@@ -18,3 +18,4 @@
 - [Python JSON 文档](https://docs.python.org/zh-cn/3.13/library/json.html)
 - [JSON Schema 文档](https://json-schema.org/learn/getting-started-step-by-step)
 - [Pydantic 模型](https://docs.pydantic.dev/latest/concepts/models/)
+- [Python asyncio 文档](https://docs.python.org/zh-cn/3/library/asyncio-task.html)
