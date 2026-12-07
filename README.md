@@ -11,6 +11,7 @@
 - [FastAPI](04-fastapi/)
 - [模型 API](05-model-api/)
 - [结构化输出与工具调用](06-tool-calling/)
+- [Agent 开发与 LangChain](07-agent-langchain/)
 
 ## Python 环境
 
@@ -88,7 +89,7 @@
 
 ### Agent 开发与 LangChain
 
-- [ ] 理解 ReAct 的思路，用 Python 实现模型决策、工具调用与结果回传的循环
+- [x] 理解 ReAct 的思路，用 Python 实现模型决策、工具调用与结果回传的循环
 - [ ] 处理 Agent 循环中的工具异常与停止条件
 - [ ] 用 LangChain 构建能调用工具的 Agent，管理多轮对话历史
 - [ ] 用固定样例检查工具选择和参数，用日志记录调用过程、耗时与 Token 用量
