@@ -93,7 +93,8 @@
 - [x] 练习 Agent 循环的正常结束与次数上限
 - [x] 处理 Agent 循环中的工具异常
 - [x] 用 LangChain 接入 DeepSeek 并发送模型请求
-- [ ] 用 LangChain 构建能调用工具的 Agent，管理多轮对话历史
+- [x] 用 LangChain 构建能调用工具的 Agent
+- [ ] 用 LangChain 管理 Agent 的多轮对话历史
 - [ ] 用固定样例检查工具选择和参数，用日志记录调用过程、耗时与 Token 用量
 
 ### 知识库与检索增强生成（RAG）

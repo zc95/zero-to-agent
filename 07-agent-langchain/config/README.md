@@ -3,7 +3,7 @@
 `deepseek.py` 提供本章练习使用的客户端配置。首次运行时，在仓库根目录安装依赖，并从模板复制一份本地配置。
 
 ```zsh
-.venv/bin/python -m pip install openai python-dotenv langchain-deepseek
+.venv/bin/python -m pip install openai python-dotenv langchain-deepseek langchain
 cp -n .env.example .env
 ```
 
