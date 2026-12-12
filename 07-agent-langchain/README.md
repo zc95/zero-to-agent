@@ -16,4 +16,5 @@
 - [LangChain 概览](https://docs.langchain.com/oss/python/langchain/overview)
 - [LangChain Agent](https://docs.langchain.com/oss/python/langchain/agents)
 - [LangChain 工具](https://docs.langchain.com/oss/python/langchain/tools)
+- [LangChain 短期记忆](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - [ChatDeepSeek](https://docs.langchain.com/oss/python/integrations/chat/deepseek)
