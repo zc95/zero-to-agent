@@ -13,4 +13,5 @@
 ## 参考文档
 
 - [ReAct 论文](https://arxiv.org/abs/2210.03629)
+- [LangChain 概览](https://docs.langchain.com/oss/python/langchain/overview)
 - [LangChain Agent](https://docs.langchain.com/oss/python/langchain/agents)
