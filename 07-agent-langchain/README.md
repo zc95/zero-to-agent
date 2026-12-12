@@ -18,3 +18,4 @@
 - [LangChain 工具](https://docs.langchain.com/oss/python/langchain/tools)
 - [LangChain 短期记忆](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - [ChatDeepSeek](https://docs.langchain.com/oss/python/integrations/chat/deepseek)
+- [LangChain Token 用量](https://docs.langchain.com/oss/python/langchain/models#token-usage)
