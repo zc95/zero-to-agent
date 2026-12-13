@@ -47,6 +47,7 @@ thread_config = {"configurable": {"thread_id": "task-demo"}}
 # 第一轮明确给出任务编号；查询工具会返回任务标题和完成状态。
 first_question = "请查询任务 7 是否完成，只回答完成状态。"
 print("第一轮问题：", first_question)
+# invoke() 执行本轮对话。config 指定会话编号，Agent 会据此读取和保存历史。
 first_result = agent.invoke(
     {"messages": [{"role": "user", "content": first_question}]},
     config=thread_config,

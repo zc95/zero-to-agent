@@ -28,9 +28,11 @@ cases = [
     ),
 ]
 
+# 只初始化一次。store 是 README 的向量库，llm 是负责生成回答的模型。
 store, llm = build_readme_rag()
 passed_count = 0
 for number, (question, expected_source, expected_text) in enumerate(cases, start=1):
+    # 拿到候选出处和回答后，分别检查检索与生成结果。
     sources, answer = answer_question(store, llm, question)
     print(f"\n第 {number} 题：{question}")
     for rank, source in enumerate(sources, start=1):
@@ -39,22 +41,27 @@ for number, (question, expected_source, expected_text) in enumerate(cases, start
 
     # 用预期文字做简单检查。给出的答案片段或资料不足提示要出现在回答里。
     text_ok = expected_text in answer
+    # 无答案题只检查是否出现约定的资料不足提示。
     if expected_source is None:
         print("资料不足提示：", "通过" if text_ok else "未通过")
         passed = text_ok
     else:
+        # 预期小节出现在返回的来源列表中，就算检索命中。
         retrieval_ok = expected_source in sources
 
         # 从 [数字] 中取数字，再按本题的来源列表核对编号是否指向预期段落。
         citation_ok = False
         all_citations_valid = True
+        # 方括号里的 [0-9]+ 匹配一个或多个数字。findall() 返回括号捕获到的数字文字，例如 "1"。
         for match in findall(r"\[([0-9]+)\]", answer):
             rank = int(match)
             if rank < 1 or rank > len(sources):
                 all_citations_valid = False
+            # 引用从 1 开始，Python 列表下标从 0 开始，所以要减 1。
             elif sources[rank - 1] == expected_source:
                 citation_ok = True
 
+        # 既要引用预期小节，又要保证所有识别到的引用编号都在范围内。
         citation_ok = citation_ok and all_citations_valid
         print("检索命中：", "通过" if retrieval_ok else "未通过")
         print("引用指向预期来源：", "通过" if citation_ok else "未通过")

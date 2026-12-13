@@ -26,6 +26,7 @@ def get_task_detail(task_id: int) -> dict:
 
 
 # 第一组描述比较接近，没有说明查询结果的区别。
+# tool(...)(函数) 表示先配置工具名称和说明，再把原函数转换成工具对象。
 vague_tools = [
     tool("get_task_status", description="查询任务信息。")(get_task_status),
     tool("get_task_detail", description="查询任务信息。")(get_task_detail),

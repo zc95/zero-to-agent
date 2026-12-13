@@ -56,6 +56,7 @@ messages = [{"role": "user", "content": "请查询编号为 7 的任务是否完
 # invoke() 可能包含多次模型请求和工具执行，计时覆盖整个过程。
 started_at = perf_counter()
 result = agent.invoke({"messages": messages})
+# 当前计时读数减去开始读数，得到整个 Agent 调用经历的秒数。
 elapsed_seconds = perf_counter() - started_at
 logger.info("Agent 总耗时 %.2f 秒", elapsed_seconds)
 
@@ -65,6 +66,7 @@ total_tokens = 0
 
 for message in result["messages"]:
     # 只统计模型消息。用户消息和工具结果也在列表里，但没有独立的模型用量。
+    # isinstance() 检查对象的类型。普通用户消息和工具消息会被 continue 跳过。
     if not isinstance(message, AIMessage):
         continue
 
@@ -76,6 +78,7 @@ for message in result["messages"]:
         continue
 
     reported_calls += 1
+    # 每次只把该条模型消息报告的总用量加一次，最后得到已报告用量的合计。
     total_tokens += usage["total_tokens"]
     logger.info(
         "第 %s 次模型响应，输入 %s，输出 %s，总计 %s Token",

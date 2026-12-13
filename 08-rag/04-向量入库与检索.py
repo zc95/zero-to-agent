@@ -20,18 +20,24 @@ from langchain_core.vectorstores import InMemoryVectorStore
 # 将上一节的切分规则封装成函数，返回可直接交给向量库的文档对象。
 def read_sections(document_path: Path) -> list[Document]:
     sections = []
+    # None 表示还没看到标题，此时还没有可以接收正文的小节。
     current_section = None
 
     for line in document_path.read_text(encoding="utf-8").splitlines():
+        # startswith() 接收一组前缀，任意一种开头都算标题。
         if line.startswith(("# ", "## ", "### ")):
+            # split(" ", 1) 只切第一个空格，再用 [1] 取井号后面的标题。
             current_section = {"title": line.split(" ", 1)[1], "lines": []}
             sections.append(current_section)
+        # 普通正文行归到最近的标题下，看到第一个标题之前的行会跳过。
         elif current_section is not None:
             current_section["lines"].append(line)
 
     documents = []
     for section in sections:
+        # join() 把正文行用换行符接回去，strip() 去掉首尾空白。
         content = "\n".join(section["lines"]).strip()
+        # 空字符串表示这个标题下没有正文，continue 直接开始处理下一个小节。
         if not content:
             continue
 
@@ -47,9 +53,12 @@ def read_sections(document_path: Path) -> list[Document]:
 
 # 让上一节用过的 FastEmbed 模型提供 LangChain 向量库要求的两个方法。
 class LocalEmbeddings(Embeddings):
+    # 创建 LocalEmbeddings 对象时会运行 __init__，并把加载好的模型保存在 self.model。
     def __init__(self) -> None:
+        # 加载用于生成中文向量的嵌入模型。后续给段落和问题生成向量时都复用它。
         self.model = TextEmbedding("BAAI/bge-small-zh-v1.5")
 
+    # 输入是一组文字，返回值是一组向量。每个向量用一个浮点数列表表示。
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
         # 每段文字生成一个向量。tolist() 将向量转成 Python 列表。
         vectors = []
@@ -62,7 +71,9 @@ class LocalEmbeddings(Embeddings):
         return next(self.model.query_embed(text)).tolist()
 
 
+# __file__ 是脚本路径。resolve() 取得绝对路径，两次 parent 回到仓库根目录。
 document_path = Path(__file__).resolve().parent.parent / "README.md"
+# 读取 README 并按标题切分，得到带正文和来源的文档对象。
 documents = read_sections(document_path)
 
 # 入库：add_documents() 会调用 embed_documents()，保存生成的向量、原文和来源。
@@ -78,7 +89,9 @@ question = "怎样给项目创建独立的 Python 虚拟环境？"
 results = store.similarity_search_with_score(question, k=3)
 print("问题：", question)
 
+# enumerate() 从 1 开始编号，同时把每条结果拆成文档和分数。
 for rank, (document, score) in enumerate(results, start=1):
+    # :.3f 只控制分数显示几位小数，不改变分数本身。
     print(f"\n第 {rank} 名，相似度 {score:.3f}")
     print(f"来源：{document.metadata['source']} / {document.metadata['title']}")
     print("正文预览：", document.page_content[:120])

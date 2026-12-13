@@ -8,6 +8,7 @@
 # build_readme_rag：准备索引和模型。answer_question：返回检索出处和回答。
 from readme_rag import answer_question, build_readme_rag
 
+# 只初始化一次。store 是 README 的向量库，llm 是负责生成回答的模型。
 store, llm = build_readme_rag()
 
 # 第一题的答案在 README 里，第二题没有明确的文档依据。
@@ -18,8 +19,10 @@ questions = [
 
 for question in questions:
     print("\n问题：", question)
+    # 一次拿到两个返回值，sources 是按检索顺序排列的出处，answer 是回答文字。
     sources, answer = answer_question(store, llm, question)
     print("检索到的来源：")
+    # 从 1 开始给出处编号，让终端里的编号和回答中的引用对应。
     for number, source in enumerate(sources, start=1):
         print(f"[{number}] {source}")
     print("模型回答：", answer)

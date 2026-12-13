@@ -43,12 +43,14 @@ passed_count = 0
 # enumerate(..., start=1) 给样例编号，元组中的三项分别赋给三个变量。
 for index, (question, expected_name, expected_args) in enumerate(cases, start=1):
     response = model_with_tools.invoke(question)
+    # tool_calls 是解析成功的调用列表，包含工具名和参数。
     calls = response.tool_calls
 
     print(f"\n第 {index} 题：{question}")
     print("预期：", expected_name, expected_args)
 
     # 每道题预期恰好调用一个工具。没有调用或调用多个都算失败。
+    # invalid_tool_calls 保存解析失败的调用。即使有一条可解析调用，另有解析失败的也算未通过。
     if len(calls) != 1 or response.invalid_tool_calls:
         print("未通过：需要恰好一个可解析的工具调用。")
         print("实际调用：", calls)

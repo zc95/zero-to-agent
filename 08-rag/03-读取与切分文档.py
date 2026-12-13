@@ -8,6 +8,7 @@ from pathlib import Path
 
 # __file__ 是当前脚本的路径。向上两层回到仓库根目录。
 repository_root = Path(__file__).resolve().parent.parent
+# Path 对象用 / 拼接路径，这里把仓库目录和 README 文件名拼在一起。
 document_path = repository_root / "README.md"
 # 使用 UTF-8 读取中文，splitlines() 把全文拆成一行一行的字符串。
 lines = document_path.read_text(encoding="utf-8").splitlines()
@@ -21,11 +22,13 @@ for line in lines:
     if line.startswith(("# ", "## ", "### ")):
         # 按第一个空格切开，左边是井号，右边是完整标题。
         title = line.split(" ", 1)[1]
+        # 先保存文件名和标题，正文逐行加入 lines 列表。
         current_section = {
             "source": document_path.name,
             "title": title,
             "lines": [],
         }
+        # 把当前小节字典放进总列表，后面往它的 lines 加正文时，列表里的同一个字典也会更新。
         sections.append(current_section)
     elif current_section is not None:
         # 正文归入最近的标题，直到遇到下一个标题。

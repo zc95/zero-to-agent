@@ -12,6 +12,7 @@ from fastembed import TextEmbedding
 
 
 question = "如何为每个项目创建独立的 Python 环境？"
+# 这里手动指定要查找的文字，改 question 后 keyword 也会保持原值。
 keyword = "隔离依赖"
 passages = [
     "使用 pip 安装第三方包，并通过 requirements.txt 记录依赖。",
@@ -49,7 +50,9 @@ for passage, vector in zip(passages, passage_vectors):
 
 print(f"\n向量检索（每段 {len(query_vector)} 维，按距离从小到大）：")
 # 元组会优先比较第一个元素。因此 sorted() 先按距离排序。
+# 循环时把每个 (距离, 原文) 元组拆开，分别赋给 distance 和 passage。
 for distance, passage in sorted(ranking):
+    # :.3f 把距离显示到小数点后 3 位，排序时仍使用原始距离。
     print(f"距离 {distance:.3f}，{passage}")
 
 # 练习结论：固定关键词「隔离依赖」在两次运行中都没有命中。
