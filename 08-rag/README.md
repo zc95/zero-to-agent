@@ -17,3 +17,4 @@
 - [RAG 原论文](https://arxiv.org/abs/2005.11401)
 - [LangChain 检索文档](https://docs.langchain.com/oss/python/deepagents/retrieval#from-retrieval-to-rag)
 - [FastEmbed 文本嵌入](https://qdrant.tech/documentation/embeddings/fastembed/)
+- [FastEmbed 重排文档](https://qdrant.tech/documentation/fastembed/fastembed-rerankers/)
