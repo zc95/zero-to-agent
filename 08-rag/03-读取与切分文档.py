@@ -10,11 +10,13 @@ from pathlib import Path
 repository_root = Path(__file__).resolve().parent.parent
 # Path 对象用 / 拼接路径，这里把仓库目录和 README 文件名拼在一起。
 document_path = repository_root / "README.md"
-# 使用 UTF-8 读取中文，splitlines() 把全文拆成一行一行的字符串。
+# read_text() 用 UTF-8 读取整个文件，得到一个字符串。
+# splitlines() 把它拆成字符串列表。lines 的每一项对应原文的一行，不含行尾换行符。
 lines = document_path.read_text(encoding="utf-8").splitlines()
 
-# 每个小节保存来源文件名、标题和正文。current_section 指向正在收集的小节。
+# sections 是切分结果，里面会放入每个小节的文件名、标题和正文。
 sections = []
+# 还没读到第一个标题，所以暂时没有小节接收正文。
 current_section = None
 
 for line in lines:
@@ -36,9 +38,10 @@ for line in lines:
 
 print(f"共找到 {len(sections)} 个标题。")
 for section in sections:
-    # join() 把正文行用换行符接起来，strip() 去掉首尾空白。
+    # join() 把正文行列表用换行符连成一个字符串，strip() 去掉首尾空白。
     content = "\n".join(section["lines"]).strip()
     # 某些标题只用来组织子标题，没有自己的正文，跳过这类小节。
+    # continue 跳过这个小节，直接开始处理下一个。
     if not content:
         continue
 
