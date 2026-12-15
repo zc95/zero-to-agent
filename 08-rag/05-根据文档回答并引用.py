@@ -19,7 +19,7 @@ questions = [
 
 for question in questions:
     print("\n问题：", question)
-    # 一次拿到两个返回值，sources 是按检索顺序排列的出处，answer 是回答文字。
+    # 函数先查 README，再把找到的原文交给模型。这里同时拿回出处列表和回答文字。
     sources, answer = answer_question(store, llm, question)
     print("检索到的来源：")
     # 从 1 开始给出处编号，让终端里的编号和回答中的引用对应。

@@ -31,7 +31,9 @@ store.add_documents(documents)
 # 三种方法都最多展示前 3 个小节，便于用相同标准对比。
 top_k = 3
 
+# 分别记录三个方法命中了几道题。命中一次，只给对应的方法加 1。
 hit_counts = {"关键词": 0, "向量": 0, "混合": 0}
+# 每道题对应三个值，按位置赋给问题、关键词列表和预期标题。
 for question, keywords, expected_title in cases:
     # 关键词检索按命中的关键词数量排名。casefold() 让英文匹配忽略大小写。
     keyword_scores = {}

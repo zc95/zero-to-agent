@@ -30,7 +30,9 @@ cases = [
 
 # 只初始化一次。store 是 README 的向量库，llm 是负责生成回答的模型。
 store, llm = build_readme_rag()
+# 最后统计的是通过的题数。每题的检查条件都满足时，才加 1。
 passed_count = 0
+# enumerate() 从 1 开始给题目编号，括号里三个变量按位置接收这道题的数据。
 for number, (question, expected_source, expected_text) in enumerate(cases, start=1):
     # 拿到候选出处和回答后，分别检查检索与生成结果。
     sources, answer = answer_question(store, llm, question)
@@ -61,7 +63,8 @@ for number, (question, expected_source, expected_text) in enumerate(cases, start
             elif sources[rank - 1] == expected_source:
                 citation_ok = True
 
-        # 既要引用预期小节，又要保证所有识别到的引用编号都在范围内。
+        # 例如有 3 个来源时，[1] 到 [3] 有对应原文，[4] 没有。
+        # 至少有一个引用指向预期小节，并且所有识别到的编号都有效，引用检查才通过。
         citation_ok = citation_ok and all_citations_valid
         print("检索命中：", "通过" if retrieval_ok else "未通过")
         print("引用指向预期来源：", "通过" if citation_ok else "未通过")

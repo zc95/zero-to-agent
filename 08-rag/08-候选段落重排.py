@@ -29,7 +29,7 @@ question = "怎样给每个项目隔离依赖？"
 expected_title = "Python 环境"
 # 初次检索多取一些候选，增加预期段落进入候选列表的机会。
 candidate_count = 8
-# 重排后仍关心最终展示的前三名。
+# 重排会打印所有候选。top_k 只用来判断预期小节有没有进前三。
 top_k = 3
 # similarity_search() 将问题转成向量，返回按向量相似度排序的候选文档列表。
 candidates = store.similarity_search(question, k=candidate_count)
@@ -51,7 +51,8 @@ for rank, document in enumerate(candidates, start=1):
 reranker = TextCrossEncoder("BAAI/bge-reranker-v2-m3-int8")
 # rerank() 按输入顺序逐个产出分数。list() 把这些分数收集成列表。
 scores = list(reranker.rerank(question, texts))
-# zip() 按位置把标题和分数配对，再放进字典，便于按标题查分数。
+# zip() 把第一个标题配第一个分数，依次类推。strict=True 要求两边数量相同。
+# dict() 把配对结果变成字典，后面可以用标题直接查分数。
 scores_by_title = dict(zip(titles, scores, strict=True))
 # sorted() 按每个标题对应的分数从高到低排序，原来的 titles 列表保留初次检索顺序。
 reranked_titles = sorted(titles, key=scores_by_title.__getitem__, reverse=True)

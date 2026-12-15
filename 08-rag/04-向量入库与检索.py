@@ -23,6 +23,7 @@ def read_sections(document_path: Path) -> list[Document]:
     # None 表示还没看到标题，此时还没有可以接收正文的小节。
     current_section = None
 
+    # read_text() 得到全文字符串。splitlines() 返回字符串列表，循环每次取其中一行。
     for line in document_path.read_text(encoding="utf-8").splitlines():
         # startswith() 接收一组前缀，任意一种开头都算标题。
         if line.startswith(("# ", "## ", "### ")):
@@ -35,7 +36,7 @@ def read_sections(document_path: Path) -> list[Document]:
 
     documents = []
     for section in sections:
-        # join() 把正文行用换行符接回去，strip() 去掉首尾空白。
+        # join() 把正文行列表用换行符连成一个字符串，strip() 去掉首尾空白。
         content = "\n".join(section["lines"]).strip()
         # 空字符串表示这个标题下没有正文，continue 直接开始处理下一个小节。
         if not content:
@@ -51,7 +52,7 @@ def read_sections(document_path: Path) -> list[Document]:
     return documents
 
 
-# 让上一节用过的 FastEmbed 模型提供 LangChain 向量库要求的两个方法。
+# 用 FastEmbed 实现 LangChain 向量库需要的两个方法。入库用 embed_documents，查询用 embed_query。
 class LocalEmbeddings(Embeddings):
     # 创建 LocalEmbeddings 对象时会运行 __init__，并把加载好的模型保存在 self.model。
     def __init__(self) -> None:
@@ -76,8 +77,9 @@ document_path = Path(__file__).resolve().parent.parent / "README.md"
 # 读取 README 并按标题切分，得到带正文和来源的文档对象。
 documents = read_sections(document_path)
 
-# 入库：add_documents() 会调用 embed_documents()，保存生成的向量、原文和来源。
+# 先创建本地嵌入模型，并把它交给内存向量库。
 store = InMemoryVectorStore(LocalEmbeddings())
+# 这一步才开始给每段正文生成向量。库里会把向量、原文和来源存在一起。
 store.add_documents(documents)
 print(f"已入库 {len(documents)} 个 README 片段。")
 
