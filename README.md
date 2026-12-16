@@ -13,6 +13,7 @@
 - [结构化输出与工具调用](06-tool-calling/)
 - [Agent 开发与 LangChain](07-agent-langchain/)
 - [知识库与检索增强生成（RAG）](08-rag/)
+- [LangGraph 工作流](09-langgraph/)
 
 ## Python 环境
 
