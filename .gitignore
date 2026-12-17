@@ -5,3 +5,5 @@ __pycache__/
 .env
 .env.*
 !.env.example
+/langgraph-checkpoints.sqlite
+/langgraph-checkpoints.sqlite-*

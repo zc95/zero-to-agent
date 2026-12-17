@@ -1,6 +1,6 @@
 # 从零开始学 AI Agent
 
-从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain 和 LangGraph。
+从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain、LangGraph 和 MCP。
 
 ## 章节入口
 
@@ -14,6 +14,7 @@
 - [Agent 开发与 LangChain](07-agent-langchain/)
 - [知识库与检索增强生成（RAG）](08-rag/)
 - [LangGraph 工作流](09-langgraph/)
+- [MCP 工具接入](10-mcp/)
 
 ## Python 环境
 
@@ -116,17 +117,20 @@
 
 ### LangGraph 工作流
 
-- [ ] 用状态、节点、边与条件路由编排多步任务
-- [ ] 用检查点保存运行状态，实现人工确认（HITL）与断点恢复
-- [ ] 练习任务拆分和多 Agent 角色协作，对比单 Agent 的效果和成本
+- [x] 用状态、节点、边、条件路由和循环编排多步任务
+- [x] 用内存和 SQLite 检查点实现人工确认（HITL）与跨进程恢复
+- [x] 练习任务拆分和多 Agent 角色协作，对比单 Agent 的回答、耗时与 Token 用量
 
 ### MCP 工具接入
 
-- [ ] 理解 MCP 客户端和服务端，用 MCP 接入一个工具
-- [ ] 用 MCP 服务端封装检索工具，再用客户端调用
+- [x] 用 MCP 服务端暴露工具，由客户端发现和调用
+- [x] 用 MCP 封装带来源的检索工具，接入客户端和 Agent
 
 ### 项目实践与交互
 
+文档问答助手在独立仓库开发。GitHub 地址待补充。这里按实际里程碑更新进度，项目中遇到的新知识点再补入对应学习章节。
+
+- [ ] 建立文档问答助手的检索基线，能返回 Markdown 片段和出处
 - [ ] 用 RAG、LangGraph 和 MCP 完成可演示的 Agent 项目，保留资料出处和人工确认流程
 - [ ] 用 FastAPI 提供问答接口，练习 `async` / `await`、异步生成器与 SSE 流式输出
 - [ ] 利用前端经验展示对话、引用来源与工具调用进度
@@ -134,10 +138,3 @@
 - [ ] 锁定项目依赖，整理项目说明、运行方式和演示材料，用 Docker 练习部署
 - [ ] 用固定问题对比模型的回答质量、耗时与 Token 用量
 - [ ] 按业务需要实现跨会话记忆的存储与召回
-
-### 进阶选学
-
-- [ ] 深入理解自注意力的 Q/K/V 计算和 Transformer 结构
-- [ ] 对比模型微调与 RAG 的适用场景
-- [ ] K8s、微服务与高可用部署
-- [ ] LoRA 微调与效果评估
