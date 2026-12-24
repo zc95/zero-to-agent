@@ -15,15 +15,20 @@ from readme_rag import LocalEmbeddings, read_sections
 
 # 每条样例依次保存问题、关键词列表和预期小节。关键词提前写好，方便看懂匹配过程。
 cases = [
-    ("README 里哪一节提到了 SSE？", ["SSE"], "项目实践与交互"),
+    ("README 里哪一节提到了 EXPLAIN？", ["EXPLAIN"], "SQL"),
     ("怎样给每个项目隔离依赖？", ["隔离依赖"], "Python 环境"),
-    ("怎么边生成回答边把内容发给前端？", ["边生成", "前端"], "项目实践与交互"),
+    ("工具说已经改好了，怎么确认真的写进去了？", ["真的写进去", "改好了"], "Harness Engineering"),
 ]
 
 # __file__ 是当前脚本路径。resolve() 取得绝对路径，两次 parent 回到仓库根目录。
 document_path = Path(__file__).resolve().parent.parent / "README.md"
 # 读取 README 并按标题切开。每个文档对象都有正文和小节标题。
 documents = read_sections(document_path)
+# README 可能增删章节，先检查题目的目标段落是否还存在。
+titles_in_readme = {doc.metadata["title"] for doc in documents}
+for _, _, expected in cases:
+    if expected not in titles_in_readme:
+        raise ValueError(f"请更新题目，README 已没有「{expected}」小节")
 # 创建一个内存向量库，把本地嵌入模型交给它。
 store = InMemoryVectorStore(LocalEmbeddings())
 # 给每段正文生成向量，并把向量、正文和来源一起存入库中。
@@ -86,5 +91,4 @@ print("\n前三名命中题数")
 for label, count in hit_counts.items():
     print(f"{label}：{count}/{len(cases)}")
 
-# 练习结论：本次前三名命中题数为关键词 2/3、向量 1/3、混合 2/3。
-# SSE 题由关键词找回，合并后进入前三。隔离依赖题两路都没命中，合并后仍未命中。
+# 练习：对比精确术语和口语化问题，观察哪一路检索找回了预期小节。

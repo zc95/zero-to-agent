@@ -1,6 +1,6 @@
 # 从零开始学 AI Agent
 
-从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain、LangGraph 和 MCP。
+从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain、LangGraph、MCP、Harness Engineering、异步流式输出、Agent 记忆和 Skills。
 
 ## 章节入口
 
@@ -15,6 +15,10 @@
 - [知识库与检索增强生成（RAG）](08-rag/)
 - [LangGraph 工作流](09-langgraph/)
 - [MCP 工具接入](10-mcp/)
+- [Harness Engineering](11-harness-engineering/)
+- [异步编程与流式输出](12-async-streaming/)
+- [Agent 记忆](13-agent-memory/)
+- [Agent Skills 与任务规划](14-agent-skills/)
 
 ## Python 环境
 
@@ -126,15 +130,33 @@
 - [x] 用 MCP 服务端暴露工具，由客户端发现和调用
 - [x] 用 MCP 封装带来源的检索工具，接入客户端和 Agent
 
-### 项目实践与交互
+### Harness Engineering
 
-文档问答助手在独立仓库开发。GitHub 地址待补充。这里按实际里程碑更新进度，项目中遇到的新知识点再补入对应学习章节。
+- [x] 理解 Harness 的职责，搭建基础 Agent 决策与执行循环
+- [x] 根据任务状态选择规则，在字符预算内保留关键上下文和最近的完整交互
+- [x] 校验工具权限和参数，处理写入超时，回读业务状态后决定是否重试
+- [x] 控制模型轮次、工具次数、模拟 Token 预算与超时，按运行编号追踪事件并分析耗时
+- [x] 用 SQLite 保存任务进度，在独立 Python 进程中恢复执行并验证幂等写入
+- [x] 用固定样例检查权限、工具故障和进度恢复，对比回读核验前后的结果
+- [x] 在同一套 Agent 执行流程中切换固定策略和 DeepSeek 模型
 
-- [ ] 建立文档问答助手的检索基线，能返回 Markdown 片段和出处
-- [ ] 用 RAG、LangGraph 和 MCP 完成可演示的 Agent 项目，保留资料出处和人工确认流程
-- [ ] 用 FastAPI 提供问答接口，练习 `async` / `await`、异步生成器与 SSE 流式输出
-- [ ] 利用前端经验展示对话、引用来源与工具调用进度
-- [ ] 用固定样例和 pytest 回归测试正常回答、证据不足和工具失败
-- [ ] 锁定项目依赖，整理项目说明、运行方式和演示材料，用 Docker 练习部署
-- [ ] 用固定问题对比模型的回答质量、耗时与 Token 用量
-- [ ] 按业务需要实现跨会话记忆的存储与召回
+### 异步编程与流式输出
+
+- [x] 用 `async` 和 `await` 编写协程，对比串行与并发查询的耗时
+- [x] 限制同时执行的任务数，练习超时取消和资源清理
+- [x] 用异步生成器逐段返回内容，通过 FastAPI 和 SSE 向前端发送进度与结果
+- [x] 检查流式事件顺序，区分请求参数错误和传输过程中的业务失败
+
+### Agent 记忆
+
+- [x] 按用户和会话隔离对话记录，保留最近的消息
+- [x] 区分临时要求与长期偏好，用 SQLite 保存偏好并在新会话中召回
+- [x] 结合语义记忆和情景记忆组织回答，用最新查询结果核实任务状态
+- [x] 更新和删除用户记忆，检查其他用户的数据是否受影响
+
+### Agent Skills 与任务规划
+
+- [x] 理解 Skills 与 MCP 工具的分工，按需加载 `SKILL.md` 和参考资料
+- [x] 根据请求规划查询步骤，目标不存在时提前停止
+- [x] 模拟工具结果中的提示词注入，校验工具权限、任务范围和执行顺序
+- [x] 复用同一套执行规则，支持固定计划和 DeepSeek 生成的计划
