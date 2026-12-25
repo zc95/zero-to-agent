@@ -19,6 +19,7 @@
 - [异步编程与流式输出](12-async-streaming/)
 - [Agent 记忆](13-agent-memory/)
 - [Agent Skills 与任务规划](14-agent-skills/)
+- [实战项目：气象预测 Agent](15-project-practice/)
 
 ## Python 环境
 
@@ -160,3 +161,7 @@
 - [x] 根据请求规划查询步骤，目标不存在时提前停止
 - [x] 模拟工具结果中的提示词注入，校验工具权限、任务范围和执行顺序
 - [x] 复用同一套执行规则，支持固定计划和 DeepSeek 生成的计划
+
+### 实战项目
+
+- [ ] [气象预测 Agent](15-project-practice/) · 在独立项目中完成 8 章实战，按小节整理核心代码示例、验证结果与心得。
