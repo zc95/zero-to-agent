@@ -19,7 +19,7 @@
 - [异步编程与流式输出](12-async-streaming/)
 - [Agent 记忆](13-agent-memory/)
 - [Agent Skills 与任务规划](14-agent-skills/)
-- [实战项目：气象预测 Agent](15-project-practice/)
+- [拍摄助手 Agent 实战](15-project-practice/)
 
 ## Python 环境
 
@@ -164,4 +164,4 @@
 
 ### 实战项目
 
-- [ ] [气象预测 Agent](15-project-practice/) · 在独立项目中完成 8 章实战，按小节整理核心代码示例、验证结果与心得。
+- [ ] [拍摄助手 Agent](15-project-practice/) · 在独立项目 AmberGlow 中开发，涵盖模型调用、流式对话、工具调用、知识检索、拍摄计划与部署。学习仓库仅在实战 README 中跟踪进度。
