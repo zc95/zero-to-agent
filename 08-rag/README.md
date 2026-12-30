@@ -2,6 +2,21 @@
 
 本章从项目文档问答开始，学习读取、切分文档并建立向量索引，再用固定问题检查检索结果、回答引用和证据不足时的表现。接着对比混合检索和重排的效果，练习文档修改后如何更新索引，了解长文本处理，最后把知识库检索接入 Agent。
 
+## 运行
+
+在仓库根目录安装依赖。先运行第 04 节，把[根 README](../README.md) 按标题切分并存入 LangChain 的 `InMemoryVectorStore`，再比较检索与重排结果。索引随进程结束释放。
+
+```sh
+.venv/bin/python -m pip install fastembed langchain-core langchain-deepseek langchain python-dotenv
+.venv/bin/python '08-rag/04-向量入库与检索.py'
+.venv/bin/python '08-rag/07-混合检索对比.py'
+.venv/bin/python '08-rag/08-候选段落重排.py'
+```
+
+以上练习无需聊天模型密钥。首次运行时 FastEmbed 下载向量模型，第 08 节另需重排模型。第 05、06、11 节会调用 DeepSeek，运行前请完成[模型配置](../07-agent-langchain/config/README.md)。
+
+第 07 节按关键词匹配数和向量排名对比检索效果。第 08 节只对向量检索返回的 8 个候选段落重排。修改根 README 后，可以先检查预期小节是否进入候选，再比较它在重排前后的名次。
+
 ## 基本概念
 
 - **检索** 根据用户的问题，从已有文档中找出可能有用的段落。

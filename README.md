@@ -2,7 +2,7 @@
 
 从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain、LangGraph、MCP、Harness Engineering、异步流式输出、Agent 记忆和 Skills。
 
-**[AmberGlow 完整项目](https://github.com/zc95/amberglow-agent)** · [实战学习路线](15-project-practice/README.md) · 11 章 43 节已完成
+**[AmberGlow · 朝霞、晚霞与火烧云预测 Agent](https://github.com/zc95/amberglow-agent)** · [实战学习路线](15-project-practice/README.md) · 实战部分共 11 章，已完成 43 节
 
 从「今晚周边哪里适合拍晚霞？」这个问题出发，串起摄影知识检索、预报工具调用、流式回答和地图定位。基础课的练习保留在本仓库，前后端、知识库和部署配置在 AmberGlow 仓库。
 
@@ -23,11 +23,20 @@
 - [异步编程与流式输出](12-async-streaming/)
 - [Agent 记忆](13-agent-memory/)
 - [Agent Skills 与任务规划](14-agent-skills/)
-- [拍摄助手 Agent 实战](15-project-practice/)
+- [AmberGlow 项目实战](15-project-practice/)
 
 ## Python 环境
 
-在仓库根目录运行一次 `python3.13 -m venv .venv` 创建共享虚拟环境。各章的 Python 练习使用 `.venv/bin/python`，FastAPI 练习使用 `.venv/bin/fastapi`。各章节所需依赖及运行方式见章节 README 或相关练习文件。
+每个 Python 项目使用独立的虚拟环境，避免不同项目依赖的包版本互相影响。本仓库各章共用一个 `.venv`，AmberGlow 在自己的仓库中单独安装依赖。
+
+在仓库根目录执行以下命令，创建虚拟环境并运行一个只依赖 Python 标准库的并发示例。命令适用于 macOS 和 Linux。
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python '12-async-streaming/01-协程与并发.py'
+```
+
+按章节安装依赖。数据库练习从[创建练习库](02-sql/)开始，模型调用先完成[密钥配置](05-model-api/config/)，调用 DeepSeek API 会产生费用。
 
 ## 学习规划
 
@@ -76,7 +85,7 @@
 - [x] 使用消息角色与消息列表调用模型
 - [x] 用消息列表保存历史并实现多轮对话
 - [x] 读取技术文档并用消息列表发给模型总结
-- [x] 设置模型请求超时并处理异常，模拟观察自动重试
+- [x] 设置模型请求超时，关闭 SDK 自动重试并处理单次请求的超时异常
 - [x] 查看模型请求的 Token 用量，理解上下文窗口
 - [x] 理解 Transformer 和自注意力的用途，了解模型生成文字的过程
 - [x] 设计提示词（Prompt），用固定样例对比背景、输出要求和示例并记录结果
@@ -168,4 +177,4 @@
 
 ### 实战项目
 
-- [x] [拍摄助手 Agent](15-project-practice/) · 已在本机 Docker 环境完成受控 HTTPS 验收。实战代码见 [AmberGlow 主分支](https://github.com/zc95/amberglow-agent/tree/main)。
+- [x] [AmberGlow](https://github.com/zc95/amberglow-agent) 已在本机 Docker 环境完成自签 HTTPS 验收，移动端使用 Chromium 模拟。详见[实战验收记录](15-project-practice/README.md#114-部署复查清单)与[公网部署进度](15-project-practice/部署实录.md)。

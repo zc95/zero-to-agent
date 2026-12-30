@@ -1,10 +1,23 @@
-# 拍摄助手 Agent 实战路线
+# AmberGlow 项目实战路线
 
-**AmberGlow · 11 章 · 已完成 43 / 43 节**
+**[AmberGlow · 朝霞、晚霞与火烧云预测 Agent](https://github.com/zc95/amberglow-agent)**
 
-[AmberGlow 完整项目](https://github.com/zc95/amberglow-agent) · [主分支](https://github.com/zc95/amberglow-agent/tree/main) · [返回学习总目录](../README.md)
+11 章 · 已完成 43 / 43 节 · [返回学习总目录](../README.md)
 
-前几章保留从原生 SDK 到框架的学习过程。复习最终实现时，按第 7 章知识检索、第 8 章问答编排与记忆、第 10 章前端交互、第 11 章评估与部署回看。第 9 章是扩展概念与选学练习。
+第 11 章后续实操　[从本机验收到公网部署](部署实录.md)
+
+前 6 章记录如何用原生 SDK 实现问答、工具调用与记忆。AmberGlow 当前采用 LangChain 和 LangGraph 编排单 Agent。第 9 章的 MCP、Skills 和多 Agent 仅作概念复习。
+
+## 当前实现
+
+| 章节 | 技术文档 | 代码入口 |
+| --- | --- | --- |
+| 第 7 章 | [知识库与混合检索](https://github.com/zc95/amberglow-agent/blob/main/docs/rag.md) | [文档入库、检索与发布](https://github.com/zc95/amberglow-agent/tree/main/server/app/agent/rag) |
+| 第 8 章 | [Agent 工作流与记忆](https://github.com/zc95/amberglow-agent/blob/main/docs/agent.md) | [LangGraph 执行图](https://github.com/zc95/amberglow-agent/blob/main/server/app/agent/runner.py) · [PostgreSQL 记忆存储](https://github.com/zc95/amberglow-agent/blob/main/server/app/db/chat_memory.py) |
+| 第 10 章 | [流式回答与页面交互](https://github.com/zc95/amberglow-agent/blob/main/docs/frontend.md) | [助手面板、卡片与操作](https://github.com/zc95/amberglow-agent/tree/main/apps/web/src/components/assistant) |
+| 第 11 章 | [回归评估](https://github.com/zc95/amberglow-agent/blob/main/docs/evaluation.md) · [部署](https://github.com/zc95/amberglow-agent/blob/main/docs/operations.md) | [运行追踪与预算](https://github.com/zc95/amberglow-agent/blob/main/server/app/agent/harness.py) · [容器编排](https://github.com/zc95/amberglow-agent/blob/main/compose.yaml) |
+
+## 学习约定
 
 - 每节先讲原理，再动手实现，验收后更新进度。
 - 下一节开始前提交上节代码，注明小节号。每章结束后先复盘，确认后再继续。
@@ -32,7 +45,7 @@
 | ☑ | 2.1 系统提示词与角色 | 给单轮对话增加摄影助手的系统提示词，区分系统规则、用户输入和助手回答。固定模型，对比两版提示词。 | 问「今晚一定有晚霞吗？」尚未接入预报时，助手能说明依据不足，不编造天气读数。 |
 | ☑ | 2.2 看懂 SSE | 从现有预报接口读懂 `StreamingResponse`、`yield`、`text/event-stream`、`data:` 和事件末尾的空行。 | 在 Network 中比较预报和聊天的 EventStream，区分一次 HTTP 请求、SSE 事件、网络分块和模型 Token。 |
 | ☑ | 2.3 三种前端接收方式 | 对照原生 EventSource、Fetch + ReadableStream、微软 fetch-event-source 的请求方法、请求头、解析、取消与重连。阅读已有封装。 | 对照预报 GET 和聊天 POST，解释聊天的选型、TextDecoder 如何处理跨块字符，以及半条或多条事件如何拆分。 |
-| ☑ | 2.4 流式生成与停止 | 后端逐段转发 `delta`，结束时发送完整回答。跟踪前端拼接、Markdown 渲染、AbortController 和手动重试。 | 生成中点停止，旧内容不再追加。切换标签页不重复提交，断网后保留草稿，半截回答不进入历史。 |
+| ☑ | 2.4 流式生成与停止 | 后端逐段转发 `delta`，结束时发送完整回答。跟踪前端拼接、Markdown 渲染、AbortController 和手动重试。 | 生成时点击停止，旧内容不再追加。切换标签页不重复提交，断流后原问题回到输入框，未完成的回答不写入浏览器历史。 |
 
 ## 第 3 章　多轮对话、上下文与 Token 预算
 
@@ -80,7 +93,7 @@
 
 课程回顾　[RAG](../08-rag/) · [PostgreSQL](../03-postgresql/)
 
-每次开始前先读 AmberGlow 项目的 `docs/rag.md`，再看本表第一项未完成的任务。技术决策统一维护在项目文档，这里只跟踪学习和验收。每节保留可运行的成果，先走通文档入库与检索，再接聊天页面。
+基础课使用内存向量库。本章将摄影资料和向量存入 PostgreSQL，先验证离线导入与检索，再接入问答和引用展示。
 
 | 进度 | 小节 | 一起实现 | 如何验收 |
 | --- | --- | --- | --- |
@@ -140,7 +153,7 @@
 | ☑ | 11.1 执行约束与追踪 | 用请求 ID 关联模型、工具、检索和用量。限制工具权限、频率和预算，日志避开密钥与对话原文。 | 从慢请求定位耗时环节。给测试资料加入无关指令，确认助手只使用有依据的事实。 |
 | ☑ | 11.2 评估与回归 | 沿用第 7 章的评估集，检查工具选择、参数、读数和引用。把 5.2 的话题边界样例及其不同问法加入回归集，记录误拒、漏拒和多余的工具调用。 | 核对云层、缺测说明和日落时刻，防止其他字段恰好同值导致误判。覆盖越界、取消和跨场次误用。对比通过率，记录失败样例。 |
 | ☑ | 11.3 延迟与成本基线 | 复用 11.1 的追踪和 11.2 的样例，统计首字延迟、总耗时、模型调用次数和 Token 用量。 | 记录每次问答的成本与耗时。发现瓶颈时针对性优化，用同一批问题复核质量和数据时效。 |
-| ☑ | 11.4 部署与完整验收 | 在有访问保护的 Docker 环境验证 PostgreSQL 迁移、知识库发布、健康检查、流式响应与回滚。核对匿名 Cookie、近期问答与偏好的过期和清空，区分预报快照的保留期与缓存时效。 | 桌面和手机走完「询问摄影知识 → 核对资料引用 → 比较周边 → 地图定位 → 确认切换到明早的预报」。切换城市核对隔离，助手故障时天气和地图仍可用。 |
+| ☑ | 11.4 部署与完整验收 | 在有访问保护的 Docker 环境验证 PostgreSQL 迁移、知识库发布、健康检查、流式响应与回滚。核对匿名 Cookie、近期问答与偏好的过期和清空，区分预报快照的保留期与缓存时效。 | 在桌面视口和 Chromium 模拟的手机视口完成「询问摄影知识 → 核对资料引用 → 比较周边 → 地图定位 → 确认切换到明早的预报」。切换城市核对隔离，助手故障时天气和地图仍可用。 |
 
 上线前用真实快照、真实模型和可追溯资料复核结果。用独立测试库验证备份恢复，保留可回退的镜像与数据库版本。
 

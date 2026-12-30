@@ -19,7 +19,16 @@
 - [06 · 单 Agent 基线](06-单Agent基线.py) 观察工具调用与模型响应。
 - [07 · 多 Agent 协作与对比](07-多Agent协作与对比.py) 用同一个模型、工具和问题比较回答、响应次数、Token 与耗时。
 
-在仓库根目录运行 `.venv/bin/python '09-langgraph/07-多Agent协作与对比.py'` 可复现实测。第 5 节额外依赖 `langgraph-checkpoint-sqlite`。第 6、7 节调用 DeepSeek API，沿用 [LangChain 章节的模型配置](../07-agent-langchain/config/README.md)。一次对比仅能说明这组输入的结果。
+## 运行
+
+前 5 节无需模型密钥。在仓库根目录执行以下命令，首次运行第 5 节会在当前目录创建 `langgraph-checkpoints.sqlite`，保存检查点后退出。再次运行同一脚本，输入 `y` 确认或直接回车拒绝。流程结束后再运行会读取最终状态。
+
+```sh
+.venv/bin/python -m pip install langgraph langgraph-checkpoint-sqlite
+.venv/bin/python '09-langgraph/05-持久化检查点.py'
+```
+
+第 6、7 节调用 DeepSeek API，沿用 [LangChain 章节的模型配置](../07-agent-langchain/config/README.md)。运行 `.venv/bin/python '09-langgraph/07-多Agent协作与对比.py'` 可重新比较两种方案，耗时和 Token 数随响应变化。
 
 实测中，两种方案都查到了「学习 LangGraph」。单 Agent 返回 2 次模型响应，报告 796 Token，耗时 1.44 秒。查询 Agent 加整理 Agent 返回 3 次模型响应，报告 933 Token，耗时 2.14 秒。
 
