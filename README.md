@@ -2,6 +2,10 @@
 
 从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain、LangGraph、MCP、Harness Engineering、异步流式输出、Agent 记忆和 Skills。
 
+**[AmberGlow 完整项目](https://github.com/zc95/amberglow-agent)** · [实战学习路线](15-project-practice/README.md) · 11 章 43 节已完成
+
+从「今晚周边哪里适合拍晚霞？」这个问题出发，串起摄影知识检索、预报工具调用、流式回答和地图定位。基础课的练习保留在本仓库，前后端、知识库和部署配置在 AmberGlow 仓库。
+
 ## 章节入口
 
 - [Codex 笔记](00-codex/)
@@ -164,4 +168,4 @@
 
 ### 实战项目
 
-- [ ] [拍摄助手 Agent](15-project-practice/) · 在独立项目 AmberGlow 中开发，涵盖模型调用、流式对话、工具调用、知识检索、页面联动与部署。学习仓库仅在实战 README 中跟踪进度。
+- [x] [拍摄助手 Agent](15-project-practice/) · 已在本机 Docker 环境完成受控 HTTPS 验收。实战代码见 [AmberGlow 主分支](https://github.com/zc95/amberglow-agent/tree/main)。
