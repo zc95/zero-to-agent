@@ -1,6 +1,19 @@
 # PostgreSQL
 
-本章学习 PostgreSQL 的索引、执行计划和锁，并使用 Psycopg 3 与 SQLAlchemy 2.0 从 Python 操作数据库。练习使用 `agent_learning` 数据库中的 `public.tasks` 等表。
+本章用 Psycopg 3 练习参数化查询与事务，再用 SQLAlchemy 2.0 实现任务增删改查、分页、联表、聚合和模型关系。
+
+## 运行
+
+先按 [SQL 章节](../02-sql/README.md#运行顺序)准备练习库。脚本连接 `localhost:5432/agent_learning`，未指定用户名和密码。可按本机配置设置 `PGUSER` 和 PostgreSQL 密码文件。
+
+在仓库根目录安装依赖并运行第一节。后续脚本按编号运行，其中的写入会修改练习数据。
+
+```sh
+.venv/bin/python -m pip install 'psycopg[binary]' 'SQLAlchemy>=2.0,<2.1'
+.venv/bin/python '03-postgresql/01-psycopg参数化查询.py'
+```
+
+第 02 节打印的元组中，第一项是新任务的编号。第 03 节输入这个编号完成任务，第 05 节用同一编号核对状态。第 08 节改用第 07 节打印的新增任务编号。重复运行和事务回滚都可能改变后续编号，以本次输出为准。
 
 ## 基本概念
 

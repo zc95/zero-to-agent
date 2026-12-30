@@ -3,7 +3,7 @@
 # 为什么学 ORM
 # 上一节用 Psycopg 手写 SELECT，查到的是一行数据。用了 ORM，可以把这一行读成 Task 对象，
 # 用 task.title 取标题，也可以改变对象属性，再让 SQLAlchemy 生成对应的 SQL。
-# 多个接口可以共用这份 Task 映射。下面先用 ORM 完成你熟悉的操作：查 10 号任务。
+# 多个接口可以共用这份 Task 映射。下面用 ORM 核对第 03 节更新的任务。
 
 # 下面的命令都在仓库根目录的终端运行。.venv/bin/python 是项目虚拟环境的 Python。
 # -m pip 表示用这个 Python 运行 pip。版本范围锁定在 2.0 系列，已经安装就可以直接运行脚本。
@@ -47,16 +47,17 @@ class Task(Base):
 # postgresql+psycopg 表示用 Psycopg 连 PostgreSQL。localhost:5432 是本机的主机和端口。
 # agent_learning 是数据库名。create_engine() 建立引擎，等需要查询时才打开数据库连接。
 engine = create_engine("postgresql+psycopg://localhost:5432/agent_learning")
+task_id = int(input("请输入第 03 节更新的任务编号："))
 
 # Session(engine) 创建会话，使用 engine 提供的连接。as session 给会话对象取名。
 # with 管理会话的使用范围，离开缩进块时会自动关闭会话。
 with Session(engine) as session:
     # get(模型类, 主键值) 根据模型找到表，然后按主键查询。
-    # Task 是模型类，10 是要找的编号。查到时返回一个 Task 对象，查不到时返回 None。
-    task = session.get(Task, 10)
+    # Task 是模型类，task_id 是要找的编号。查到时返回一个 Task 对象，查不到时返回 None。
+    task = session.get(Task, task_id)
     # is None 检查结果是否为空。符合条件时执行 if 块，否则执行 else 块。
     if task is None:
-        print("找不到编号为 10 的任务。")
+        print("找不到任务，编号是", task_id)
     else:
         # task 是查到的对象，用点号读取 id、title、done 三个属性。
         print("任务编号", task.id)

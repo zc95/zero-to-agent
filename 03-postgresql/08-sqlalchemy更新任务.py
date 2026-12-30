@@ -1,6 +1,6 @@
 """用 SQLAlchemy 2.0 的 ORM 把已有任务标记为完成。"""
 
-# 在仓库根目录的终端运行。示例更新之前用 Psycopg 新增的 9 号任务。
+# 在仓库根目录的终端运行。更新第 07 节用 SQLAlchemy 新增的任务。
 # .venv/bin/python "03-postgresql/08-sqlalchemy更新任务.py"
 
 # Text：表示数据库中的文本列类型；create_engine：创建数据库连接引擎。
@@ -29,8 +29,7 @@ class Task(Base):
 
 
 engine = create_engine("postgresql+psycopg://localhost:5432/agent_learning")
-# task_id 是要修改的任务编号。要改其他练习任务时，在这里换编号。
-task_id = 9
+task_id = int(input("请输入第 07 节新增的任务编号："))
 
 with Session(engine) as session:
     # 1. get(模型类, 主键值) 查出已有任务。查不到时会返回 None。
@@ -44,7 +43,7 @@ with Session(engine) as session:
         task.done = True
 
         # 3. commit() 会把待保存的变化发给数据库，再提交事务。
-        # 这次如果状态有变化，SQLAlchemy 会生成类似 UPDATE ... SET done = true WHERE id = 9 的语句。
+        # 状态有变化时，SQLAlchemy 会按这条任务的主键执行 UPDATE。
         session.commit()
 
         # 4. 打印修改前后的状态。任务已经完成时重跑，会看到 True → True。

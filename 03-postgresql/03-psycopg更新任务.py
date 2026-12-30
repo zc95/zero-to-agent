@@ -1,6 +1,6 @@
 """用 Psycopg 3 按编号把一条任务标记为已完成。"""
 
-# 在仓库根目录的终端运行。示例更新上一节新增的 10 号任务。
+# 在仓库根目录的终端运行。输入上一节返回的任务编号。
 # .venv/bin/python "03-postgresql/03-psycopg更新任务.py"
 
 # psycopg：连接 PostgreSQL 并执行数据库操作的驱动。
@@ -23,7 +23,7 @@ def complete_task(task_id):
 
     # psycopg.connect() 连接本机的 agent_learning，as conn 让块内用 conn 操作连接。
     with psycopg.connect(host="localhost", port=5432, dbname="agent_learning") as conn:
-        # complete_task(10) 会把 (10,) 传给 execute，绑定到 SQL 里的 %s。
+        # (task_id,) 是只有一个元素的元组，编号会绑定到 SQL 里的 %s。
         cursor = conn.execute(query, (task_id,))
         # 有匹配的行就取回一个元组。编号不存在时，没有行可取，结果是 None。
         task = cursor.fetchone()
@@ -32,5 +32,6 @@ def complete_task(task_id):
     return task
 
 
-# 先更新 10 号任务并提交，再把返回值打印到终端。
-print(complete_task(10))
+# input() 读取字符串，int() 将它转换为数据库使用的整数编号。
+task_id = int(input("请输入第 02 节新增的任务编号："))
+print(complete_task(task_id))
