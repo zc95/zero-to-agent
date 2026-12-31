@@ -2,9 +2,12 @@
 
 从 Python 入门到 AI Agent 开发，记录学习路线、练习和代码示例。涵盖 PostgreSQL、FastAPI、LLM、RAG、LangChain、LangGraph、MCP、Harness Engineering、异步流式输出、Agent 记忆和 Skills。
 
-**[AmberGlow · 朝霞、晚霞与火烧云预测 Agent](https://github.com/zc95/amberglow-agent)** · [实战学习路线](15-project-practice/README.md) · 实战部分共 11 章，已完成 43 节
+## AmberGlow · 朝霞、晚霞与火烧云预测 Agent
 
-从「今晚周边哪里适合拍晚霞？」这个问题出发，串起摄影知识检索、预报工具调用、流式回答和地图定位。基础课的练习保留在本仓库，前后端、知识库和部署配置在 AmberGlow 仓库。
+从「今晚周边哪里适合拍晚霞？」这个问题出发，串起摄影知识检索、预报工具调用、流式回答和地图定位。
+
+- **GitHub 源码仓库**　<https://github.com/zc95/amberglow-agent>（前端、后端、知识库和部署配置）
+- **本仓库**　[项目实战路线](15-project-practice/README.md)（11 章，已完成 43 / 43 节）
 
 ## 章节入口
 
@@ -23,7 +26,8 @@
 - [异步编程与流式输出](12-async-streaming/)
 - [Agent 记忆](13-agent-memory/)
 - [Agent Skills 与任务规划](14-agent-skills/)
-- [AmberGlow 项目实战](15-project-practice/)
+- **AmberGlow · 朝霞、晚霞与火烧云预测 Agent**　[实战路线](15-project-practice/)
+  - GitHub 源码仓库　<https://github.com/zc95/amberglow-agent>
 
 ## Python 环境
 
@@ -177,4 +181,9 @@ python3.13 -m venv .venv
 
 ### 实战项目
 
-- [x] [AmberGlow](https://github.com/zc95/amberglow-agent) 已在本机 Docker 环境完成自签 HTTPS 验收，移动端使用 Chromium 模拟。详见[实战验收记录](15-project-practice/README.md#114-部署复查清单)与[公网部署进度](15-project-practice/部署实录.md)。
+**AmberGlow · 朝霞、晚霞与火烧云预测 Agent**
+
+**GitHub 源码仓库**　<https://github.com/zc95/amberglow-agent>
+
+- [x] 验证跨场预报读数、记忆删除确认和并发写入，复测 24 道摄影知识检索题。
+- [x] 已在本机 Docker 环境完成自签 HTTPS 验收，移动端使用 Chromium 模拟。详见[实战验收记录](15-project-practice/README.md#114-部署复查清单)与[公网部署进度](15-project-practice/部署实录.md)。
