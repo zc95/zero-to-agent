@@ -185,5 +185,5 @@ python3.13 -m venv .venv
 
 **GitHub 源码仓库**　<https://github.com/zc95/amberglow-agent>
 
-- [x] 验证跨场预报读数、记忆删除确认和并发写入，复测 24 道摄影知识检索题。
+- [x] 验证天气数据分来源回退、跨日刷新、流式读数核对、连续追问和遗忘确认，覆盖跨场景版本冲突与并发写入。复测 24 道摄影知识检索题。
 - [x] 已在本机 Docker 环境完成自签 HTTPS 验收，移动端使用 Chromium 模拟。详见[实战验收记录](15-project-practice/README.md#114-部署复查清单)与[公网部署进度](15-project-practice/部署实录.md)。
