@@ -12,6 +12,7 @@
 
 | 章节 | 技术文档 | 代码入口 |
 | --- | --- | --- |
+| 第 4 章 | [预报更新与回退](https://github.com/zc95/amberglow-agent/blob/main/docs/locations.md#预报更新策略) | [同城请求合并](https://github.com/zc95/amberglow-agent/blob/main/server/app/services/forecast.py) · [分来源缓存](https://github.com/zc95/amberglow-agent/blob/main/server/app/services/forecast_cache.py) |
 | 第 7 章 | [知识库与混合检索](https://github.com/zc95/amberglow-agent/blob/main/docs/rag.md) | [文档入库、检索与发布](https://github.com/zc95/amberglow-agent/tree/main/server/app/agent/rag) |
 | 第 8 章 | [Agent 工作流与记忆](https://github.com/zc95/amberglow-agent/blob/main/docs/agent.md) | [LangGraph 执行图](https://github.com/zc95/amberglow-agent/blob/main/server/app/agent/runner.py) · [PostgreSQL 记忆存储](https://github.com/zc95/amberglow-agent/blob/main/server/app/db/chat_memory.py) |
 | 第 10 章 | [流式回答与页面交互](https://github.com/zc95/amberglow-agent/blob/main/docs/frontend.md) | [助手面板、卡片与操作](https://github.com/zc95/amberglow-agent/tree/main/apps/web/src/components/assistant) |
@@ -63,7 +64,7 @@
 
 | 进度 | 小节 | 一起实现 | 如何验收 |
 | --- | --- | --- | --- |
-| ☑ | 4.1 定义只读预报工具 | 从页面快照中按日期、早晚和模式读取预报。用 Pydantic 定义参数并生成 JSON Schema，对比 JSON Mode、结构化输出和工具参数。 | 手动调用工具，对照页面核对时间、单位、火烧云指数、降水、雾、PM2.5 和出行建议。验证零值、缺测、非法参数、过期快照和超范围日期。 |
+| ☑ | 4.1 定义只读预报工具 | 从页面快照中按日期、早晚和模式读取预报。用 Pydantic 定义参数并生成 JSON Schema，对比 JSON Mode、结构化输出和工具参数。 | 手动调用工具，对照页面核对时间、单位、火烧云指数、降水、雾、PM2.5 和出行建议。验证零值、缺测、非法参数、过期快照和超范围日期。对照同一快照 ID，解释为什么只更新明早能见度，不能覆盖今晚的雷暴或延长其有效期。 |
 | ☑ | 4.2 Function Calling | 将工具声明通过 `tools` 交给模型，观察 `tool_choice` 和 `tool_calls`。直接校验调用参数，按 `tool_call_id` 回传结果。 | 「低云是什么？」无需查询预报。「明早想拍倒影，低云多吗？」只查明早。对照参数、实际读数和最终回答。 |
 | ☑ | 4.3 一轮调用多个工具 | 支持一次回复发出多条调用。逐条核对 ID、参数和结果，沿用 SSE 展示实际查数过程。 | 在重庆先问明早，再问「明天低云多少？」即使两个读数相同，也能证明本轮分别查了早晚。比较两套模式时用百分点表示云量差。 |
 | ☑ | 4.4 注册与动态分发 | 把工具名、用途、参数模型和执行函数放在同一份注册表中。加入周边地点查询，限定允许调用的工具和数据范围。 | 加一个工具后无需给聊天路由增加意图分支。未知工具、重复调用 ID 和越权参数均被拦截。 |
@@ -160,6 +161,14 @@
 ### 本地回归记录
 
 2026-12-31 在隔离 PostgreSQL 库验证短期记忆与长期偏好分别到期、并发写入冲突、遗忘确认与取消。云量刷新失败时按来源检查两小时上限。能见度随近地天气失效，PM2.5 随空气质量失效。按页面 ID 回查助手拿到的沿用标记。模拟跨过北京时间零点后断网，核对「明早」变为「今早」，刷新成功后才能继续提问。用同一批离线样本对比地图计算，检查四帧输出一致。
+
+**气象缓存回归**　用模拟上游、独立 PostgreSQL 库和 SSE 预报接口回放连续刷新，再用[自动化回归](https://github.com/zc95/amberglow-agent/blob/main/server/tests/test_forecast_cache.py)覆盖云量、近地天气和空气质量的 8 种成败组合。
+
+1. HTTP 200 代表拿到了可用预报吗？把逐时数据对齐到日出、日落相关整点，再查单位和数值。中午只收到已结束的朝霞场次时，保留仍有效的未来云量预报。只有凌晨的近地读数也不能冲掉今晚的雷暴。
+2. 请求途中旧云量到期怎么办？返回前重查截止时间，保留有效近地天气。浏览器收到过期响应只补查一次，仍过期就提供手动重试。
+3. 加锁为什么还会重复请求？模拟云量持续返回 503，5 个同城请求共享一个 asyncio 任务，上游云量请求从 5 次降到 1 次。一个页面取消不影响其余页面。共享范围限于单个服务进程。
+4. 为什么触发了重试，数据却没恢复？上层决定补查，底层格点缓存还可能直接返回缺字段的结果。模拟只返回 PM2.5，保留该读数，退避后再查。核对上游请求次数，确认同一批次也能补回 AOD。
+5. 云量和空气接口先后失败怎么办？13:30 获取空气数据，14:00 云量过期，页面暂停估算。14:31 云量恢复、空气接口失败时，仍能从数据库读回 13:30 的空气数据，15:30 到期。固定其他条件后，这组模拟样本的指数保持在 28，避免因丢失 AOD 跳到 58。
 
 重新导入 17 份资料、270 个文本块，按完整型号匹配后，24 道检索题的首条命中由 16 道增至 17 道。默认混合检索前三条命中 21 道，开启重排后命中 24 道。该轮没有调用付费聊天模型。
 
